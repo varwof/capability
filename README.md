@@ -125,12 +125,12 @@ specification, the corpora, and the reference implementation in
 
 ## Current language revision
 
-The repository's current revision of the language is **CLC-1.19**: the
+The repository's current revision of the language is **CLC-1.20**: the
 specification declares it in its §12.1 and adds the scheme declaration (§6.7)
 with four declared domains (`quantity`, `decimal-string`, `subdomain`,
 `path-prefix`) and two reason codes (`unit_mismatch`, `unsupported_domain`).
 The three consumer implementations (`register` Go, `aic-capability-demo`
-Python/TypeScript) declare **CLC-1.19** and implement §6.7 through the
+Python/TypeScript) declare **CLC-1.20** and implement §6.7 through the
 `*WithDomains` entry points (quantity, decimal-string, subdomain,
 path-prefix).  An input without a declaration behaves exactly as before.
 CLC-1.18 was
@@ -144,16 +144,13 @@ table in
 each revision and its verdict impact.
 
 The published Internet-Draft
-[`draft-wei-capability-language-core-00`](https://datatracker.ietf.org/doc/draft-wei-capability-language-core/)
-is **CLC-1.15**.  A **-01** build carrying this repository's text (CLC-1.19) is
-prepared locally and not yet submitted; it removes the delta below.  Until it is
-posted, the delta is four revisions, and one of them (**CLC-1.16**, the I-JSON
-integer bound, the leading-BOM refusal, host numeric-carrier normalization and
-the §13.4.3 params narrowing table) **changes verdicts**.  An implementation
-written against the -00 text therefore differs from this repository's behavior
-on that subset, and fails closed on inputs tagged CLC-1.16 through CLC-1.19
-under the §12.1 minor gate.  When citing behavior, cite the repository
-revision.
+[`draft-wei-capability-language-core-02`](https://datatracker.ietf.org/doc/draft-wei-capability-language-core/)
+is **CLC-1.19**.  A **-03** build carrying this repository's text (CLC-1.20) is
+prepared locally and not yet submitted; it adds the CLC-1.20 corrective
+clarifications (wildcard-shape ordering and input-boundary wording) without a
+verdict change beyond `entail-007/008`'s reason code.  Until it is posted, an
+implementation written against -02 differs from this repository on those
+points.  When citing behavior, cite the repository revision.
 
 **Projection probes.**  Five carrier drafts — three evidence-side (EMILIA AEC,
 the WIMSE audit record, OASNT) and two authorization-side (ASOR, OAuth RAR) —

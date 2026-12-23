@@ -4,7 +4,7 @@
 
 > **Preview** — Not for production use. APIs and features may change before official release.
 
-**Category**: Experimental | **Status**: Working Draft | **Date**: 2026-09-10 | **Last amended**: 2026-11-22
+**Category**: Experimental | **Status**: Working Draft | **Date**: 2026-09-10 | **Last amended**: 2026-12-23
 
 ## Abstract
 
@@ -70,6 +70,7 @@ which is retired.
 | CLC-1.17 | 2026-10-13 | §6.2, §12.1, Appendix B | **Corrective: numeric-corner closeout.**  §6.2 step 3 is restated so the **I-JSON integer bound is judged on the mathematical value of the received token** — an integer-valued number outside `[−(2^53 − 1), 2^53 − 1]` is refused whether or not binary64 represents it exactly (`1e100` and `9007199254740992` are refused), correcting the CLC-1.16 justification that such a number "has no exact IEEE-754 binary64 representation".  Step 3 also states that **number identity is the JSON number, not its spelling** (`-0` ≡ `0`, `1e3` ≡ `1000`, `1.5e-3` ≡ `0.0015`), and that a non-integer-valued token of at most 17 significant digits is carried as its IEEE-754 binary64 value (round-to-nearest, ties to even) — a decimal/arbitrary-precision carrier MUST use that same value.  **No verdict change**: every clause restates CLC-1.16 behavior.  Corpus: 146 → 154 vectors (`params-063`–`params-070`, kind=entail, tagged CLC-1.17: the zero-sign, exponent-spelling, exactly-representable-over-bound, max-finite and subnormal pins) and `param-bounds-vectors.json` 43 → 49 (`pb-044`–`pb-049`: negative-axis, zero-sign and `step` binary64-arithmetic corners).  The [RFC7493] citation is corrected from §6 to §2.2. |
 | CLC-1.18 | 2026-10-16 | §11, §12.1, §13.8.1, §13.9.7(new), §13.10.5(new) | **Additive: the binding-profile contract is completed.**  Review of the eleven pinned carrier mappings showed that the obligations a profile carries were stated for *mapping* (resolve inheritance, preserve identity dimensions, residualize, do not invent) but not for the two properties a carrier-side chain check depends on.  §13.8.1 gains two obligations: a profile that performs a chain check **MUST declare its transitivity basis** as definition-derived, mechanically-checkable or asserted — and, where mechanically-checkable, state the finite domain and the deterministic procedure — because `Contains` is a per-pair predicate and claims no transitive closure; and a profile **MUST NOT report a union axis as a containment result** (`Contains` never reads constraints, `preconditions` or any conjunctive carrier field).  New **§13.9.7** records, informatively, how a carrier's own decision states (permanent/transient refusal, evaluated/not-evaluated, established-negative/not-established/stale, undecided/local-only) map onto the three CLC verdicts and the `Resolve` values, so a carrier is not pushed into inventing a fourth verdict.  §11 states that a **relation between two artifacts is not expressible**: a carrier normalizes it into a fact or enforces it outside, and the presence of the two endpoints is never the relation.  **No CLC-A verdict, reason code or vector changes**; the corpus and both implementations are untouched, and CLC-1.17 inputs stay readable. |
 | CLC-1.19 | 2026-10-17 | §6.7(new), §9.1, §9.2, §12.1, §13.4.3, IANA | **Additive with a minor gate: the scheme declaration and four declared domains.**  §6.7 defines the `CLC-SCHEME-v1` input — a content-addressed artifact (digest over its JCS form without the digest member) that states each parameter's domain, pinned by the carrier and never fetched by the core.  Four domains join `bound`/`enum`/`exact`: `quantity` (unit fixed at declaration, never converted; `value × 10^-scale`), `decimal-string` (value-space comparison), `subdomain` (whole-label suffix) and `path-prefix` (segment boundary).  A parameter with no declaration keeps the shape-inferred domain, so **no existing input changes meaning**; an input that relies on a declaration MUST declare CLC-1.19 and a lower implementation refuses through the minor gate.  Two reason codes are added: `unit_mismatch` (§9.1 layer 9) and `unsupported_domain` (declaration validation, resolved before layer 1).  `Contains` compares under the parent's declared domain and refuses a domain mismatch with `params_not_narrower`; `BoundMeet` meets same-domain values and refuses cross-domain pairs with `invalid_params_binding`. |
+| CLC-1.20 | 2026-12-23 | §3, §6.2, §9, §9.2, §12.1, §13.4.2, Appendix B | **Corrective: wildcard-shape ordering and input-boundary clarification.**  A class-position wildcard with no action before it (`std/database-v1:*`) is a v1-forbidden shape refused as `unsupported_wildcard` by the shape check before grammar/namespace comparison (§3, §9.1 layer 1, §13.4.2), fixing `entail-007/008` (previously reported as `different_namespace`).  §6.2 and §9 state the order: the grant-side pre-check resolves first, then the §6.2 boundary checks on the received text, then step 1 identifier validation.  When a caller supplies both received text and a decoded value, steps 1–5 judge the text and the normalized value is that decoded value; establishing that the decoded value came from that text is the carrier/binding profile's responsibility, not a decision CLC can make.  No other verdict or reason code changes; the published corpus remains 154 vectors and CLC-D validation reuses `unsupported_wildcard`. |
 
 ---
 
@@ -1752,7 +1753,7 @@ provisioning and carries its own EXPERIMENTAL banner.
 ### 12.1 Language Revision
 
 Every implementation declares a language revision `CLC-<major>.<minor>` —
-this document declares **`CLC-1.19`**.  A capability input (grant,
+this document declares **`CLC-1.20`**.  A capability input (grant,
 operation, or OCM) SHOULD carry the revision it was authored against; an
 input without a declared revision is treated as `CLC-1.0`.
 
@@ -1932,10 +1933,23 @@ input without a declared revision is treated as `CLC-1.0`.
   evaluating it under the shape rule.  **No CLC-A verdict, reason code or
   vector changes for an input without a declaration.**
 
+- **CLC-1.20 is a corrective revision**: it fixes the class-position wildcard
+  shape to be refused as `unsupported_wildcard` before grammar/namespace
+  comparison (`std/database-v1:*`; §3, §9.1 layer 1, §13.4.2, and the
+  `entail-007/008` corpus pins), states the §9 order (grant-side pre-check,
+  then §6.2 boundary checks on the received text, then step 1 identifier
+  validation), and clarifies §6.2 when both received text and a decoded value
+  are supplied: steps 1–5 judge the text and the normalized value is that
+  decoded value; whether the decoded value came from that text is established
+  by the carrier/binding profile, not by CLC.  No other verdict, reason code,
+  or vector changes; a CLC-1.19 implementation MUST declare CLC-1.19 or earlier
+  and let the minor gate resolve an input that relies on the corrected shape
+  ordering.
+
 - **CLC-A conformance and the minor gate are the two sides of one rule.**
   Claiming CLC-A (this section) means implementing the CLC-A-relevant
   semantics of the revision claimed — so an implementation that advertises
-  `CLC-1.19` MUST implement `param_bounds` (grammar and the §6.6 meet), `Resolve`, `ConstraintUnion` and
+  `CLC-1.20` MUST implement `param_bounds` (grammar and the §6.6 meet), `Resolve`, `ConstraintUnion` and
   the §6.2 canonicalization, not merely tolerate their inputs.  The minor gate
   is the complement for an implementation that **lags**: it declares an older
   revision and refuses any input that uses a field or function introduced
@@ -2578,13 +2592,35 @@ case plus cross-walk vectors, exactly as the pinned profiles did.
 
 The external names above are recorded as context and MUST be re-verified against
 their current revisions before any submission or citation; this subsection makes
-no claim about their exact present contents.  The mapping rows were checked
-against these revisions on 2026-09-21: `draft-somoza-dmsc-atn-agent-trust-negotiation-00`
+no claim about their exact present contents.  The mapping rows were originally
+checked on 2026-09-21 against `draft-somoza-dmsc-atn-agent-trust-negotiation-00`
 (§5, §6, §9), `draft-niyikiza-oauth-attenuating-agent-tokens-01` (§3.5, §4),
 `draft-prakash-aip-02` (§3.3, §4.4), `draft-kroehl-agentic-trust-aae-02` (§2.3,
 §2.5, §3), `draft-liu-agent-operation-authorization-02` (§3, §6),
 `draft-ietf-wimse-aims-00`, and the `aegis-initiative/aegis-governance` repository
-(AIAM-1 v0.1, `AIAM1-DEL-010`), and `draft-asor-wimse-agent-delegation-chain-02` (§3, §4, §5, §6, re-checked 2026-10-17 with AIP-02).  Each of these is an individual draft, an informational draft, or a non-IETF repository, with one exception: the WIMSE working group adopted `draft-ietf-wimse-aims` on 2026-09-09, so it is cited here as a working-group document rather than as an individual draft.  The AEGIS material is an informational architecture, not a specification with a formal standing.
+(AIAM-1 v0.1, `AIAM1-DEL-010`), and `draft-asor-wimse-agent-delegation-chain-02`
+(§3, §4, §5, §6, re-checked 2026-10-17 with AIP-02).  Version re-check on
+2026-12-23: `draft-ietf-wimse-aims-01` (WIMSE WG), `draft-asor-wimse-agent-delegation-chain-04`,
+`draft-niyikiza-oauth-attenuating-agent-tokens-02`,
+`draft-kroehl-agentic-trust-aae-03`, `draft-prakash-aip-02`,
+`draft-liu-agent-operation-authorization-02`, `draft-kondoju-evc-02`,
+`draft-sweeney-wimse-credential-delegation-01`, `draft-pandey-agent-identity-03`, and
+the companion evidence projection `draft-wei-schrock-clc-evidence-projection-00`.
+Each of these is an individual draft, an informational draft, or a non-IETF
+repository, with one exception: the WIMSE working group adopted
+`draft-ietf-wimse-aims`, so it is cited here as a working-group document rather
+than as an individual draft.  The AEGIS material is an informational
+architecture, not a specification with a formal standing.  For ASOR-04, the
+carrier-level properties (`par_hash`, holder binding/DPoP, status list and the
+token format) remain carrier duties: CLC's `Contains` and `AuthorizeWithChain`
+consume only the mapped grants, never the parent token commitment or revocation
+state.  The evidence-side companion draft [CLC-EVIDENCE-PROJECTION]
+fixes the `EP-AEC-REQUIREMENT-v1` to `CLC-REQUIREMENT-v1` projection and the
+EMILIA binding without adding an authorization model or a conformance class.
+The session-scoped per-tool-call profile [PANDEY] is complementary: it owns
+session lifetime, sponsor approval, and per-call audit receipts, while CLC
+defines the deterministic capability evaluation semantics invoked for each
+call.
 
 #### 13.9.4 Where the demand actually is
 
@@ -3449,19 +3485,25 @@ the latter a `Resolve` case at CLC-1.19.
 - [ATN] "Agent Trust Negotiation", draft-somoza-dmsc-atn-agent-trust-negotiation-00,
   Work in Progress.  §9 defines a capability intersection algebra; §5.1/§9.1 an
   identity rule over `id` and `schema.digest`.
-- [AAT] "OAuth 2.0 Attenuating Agent Tokens",
-  draft-niyikiza-oauth-attenuating-agent-tokens-01, Work in Progress.  §4.1
+- [AAT] "Attenuating Authorization Tokens for Agentic Delegation Chains",
+  draft-niyikiza-oauth-attenuating-agent-tokens-02, Work in Progress.  §4.1
   states `C(child) ⊆ C(parent)`; §4.5 (I4) defines per-type constraint
   subsumption.
 - [AIP] "Agent Identity Protocol", draft-prakash-aip-02, Work in Progress.
   §4.4 defines a structural attenuation walk over scope and budget.
-- [AAE] "Agentic Trust Agent Authorization Envelope",
-  draft-kroehl-agentic-trust-aae-02, Work in Progress.  §3 defines
+- [AAE] "Agent Authorization Envelope (AAE): A Machine-Evaluable Authorization Container",
+  draft-kroehl-agentic-trust-aae-03, Work in Progress.  §3 defines
   "equal to or more restrictive" per constrained element.
 - [AOA] "Agent Operation Authorization",
   draft-liu-agent-operation-authorization-02, Work in Progress.  §6.2 requires a
   sub-operation to be strictly narrower in scope.
 - [EVC] "External Verifier Contract", draft-kondoju-evc-02, Work in Progress.
+- [CLC-EVIDENCE-PROJECTION] J. Wei and I. Schrock, "Evidence Projection and
+  the EMILIA Binding for the Capability Language Core",
+  draft-wei-schrock-clc-evidence-projection-00, Work in Progress, November 2026.
+- [PANDEY] K. Pandey, "Session-Scoped Authorization for AI Agents: A
+  Per-Tool-Call Authorization Profile Building on WIMSE and OAuth",
+  draft-pandey-agent-identity-03, Work in Progress, December 2026.
 - [CLC-CORPUS] J. Wei, "Capability Language Core — conformance corpus,
   schemas and working documents", commit b15b51b, September 2026.
   <https://github.com/varwof/capability/tree/b15b51b8f94125b7a00aa281f98405806e6ea95c>
@@ -3469,7 +3511,7 @@ the latter a `Resolve` case at CLC-1.19.
   (AIAM-1 v0.1).  `AIAM1-DEL-010` requires monotonic authority narrowing;
   `AIAM1-CAP-011` states composition is not closed under transitivity.
 - [ASOR] "Verifiable Attenuated Delegation for AI Agent Chains",
-  draft-asor-wimse-agent-delegation-chain-02, Work in Progress.  Carries
+  draft-asor-wimse-agent-delegation-chain-04, Work in Progress.  Carries
   chain linkage via `par_hash` (committed to a parent token instance, §5), the
   `DT(child) ⊆ DT(parent)` subsumption rule, and an 8-step offline
   verification in an RFC 9068 JWT profile (§3–§6, checked 2026-10-17).
@@ -3487,8 +3529,8 @@ the latter a `Resolve` case at CLC-1.19.
   draft-gilda-audit-agent-audit-record-00, Work in Progress.  §5.4 defines the
   `evaluation` member: `evaluation.status` is `evaluated` or `not-evaluated`,
   and a not-evaluated record carries `unavailableInput`.
-- [WIMSE-AIMS] "AI Identity Management System", draft-ietf-wimse-aims-00,
-  Work in Progress (WIMSE working-group document).  A best-practice framework
+- [WIMSE-AIMS] "AI Identity Management System", draft-ietf-wimse-aims-01,
+  Work in Progress (WIMSE working-group document), November 2026.  A best-practice framework
   that identifies identity and authorization gaps rather than defining a
   capability algebra.
 - [SWEENEY] "Credential Delegation Protocol for AI Agents in Multi-System

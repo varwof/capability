@@ -34,7 +34,7 @@ thread, or agreement between implementations that share an author.
 
 - **CLC-A**: `vectors.json` (154) and `property-cases.json` (1,184) pass, with
   both verdict and reason code asserted. An implementation advertising
-  `CLC-1.19` must also satisfy the §12.1 minor gate: `param_bounds` grammar and
+  `CLC-1.20` must also satisfy the §12.1 minor gate: `param_bounds` grammar and
   §6.6 meet, `Resolve`, `ConstraintUnion`, and §6.2 canonicalization.
 - **CLC-D**: `containment-vectors.json` (64) and
   `authorize-chain-vectors.json` (15) pass. The crosswalk (47 containment, 1
@@ -69,7 +69,7 @@ thread, or agreement between implementations that share an author.
       contained/not-contained.
 - [ ] The §8.4 `allow_unresolved` / `unresolved` channel is not dropped.
 - [ ] The §12.1 revision gate fails closed on an incompatible input.
-- [ ] If `CLC-1.19` is claimed, the §12.1 minor-gate corpora pass.
+- [ ] If `CLC-1.20` is claimed, the §12.1 minor-gate corpora pass.
 - [ ] Public CI builds and runs the same commands at the same commit.
 - [ ] Independence is stated for this implementation, and same-author parity is
       not presented as independent validation.

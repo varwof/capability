@@ -41,11 +41,11 @@ The three implementations named in the repository README (Go, Python, TypeScript
 
 ## 4. Language Revision (§12.1)
 
-Every implementation declares a language revision `CLC-<major>.<minor>`; **this document declares `CLC-1.19`**. An input (grant, operation, OCM) SHOULD carry the revision it was authored against; **an input without one is treated as `CLC-1.0`**.
+Every implementation declares a language revision `CLC-<major>.<minor>`; **this document declares `CLC-1.20`**. An input (grant, operation, OCM) SHOULD carry the revision it was authored against; **an input without one is treated as `CLC-1.0`**.
 
 - **Compatible reading:** an implementation MAY evaluate an input whose declared major equals its own AND whose declared minor is ≤ its own (a CLC-1.3 implementation reads 1.0–1.3, not 1.4 or 2.0).
 - **Incompatible reading MUST fail closed** → `deny("unsupported_language_revision")`, resolved **before any §9.1 layer**; no downgrade, no warning-then-allow ([`revision-002`](../../data/_vectors/clc-v1/vectors.json); the positive side is [`revision-001`](../../data/_vectors/clc-v1/vectors.json)).
-- **CLC-A conformance and the minor gate are two sides of one rule** (§12.1): claiming CLC-A means implementing the semantics of the revision claimed — advertising `CLC-1.19` MUST implement `param_bounds` (grammar + §6.6 meet), `Resolve`, `ConstraintUnion`, and §6.2 canonicalization, not merely tolerate their inputs. An implementation that lags declares an older revision and refuses newer inputs through the gate; it MUST NOT claim a revision higher than it implements, nor claim CLC-A while refusing a well-formed input of its own declared revision.
+- **CLC-A conformance and the minor gate are two sides of one rule** (§12.1): claiming CLC-A means implementing the semantics of the revision claimed — advertising `CLC-1.20` MUST implement `param_bounds` (grammar + §6.6 meet), `Resolve`, `ConstraintUnion`, and §6.2 canonicalization, not merely tolerate their inputs. An implementation that lags declares an older revision and refuses newer inputs through the gate; it MUST NOT claim a revision higher than it implements, nor claim CLC-A while refusing a well-formed input of its own declared revision.
 
 **Revision-by-revision summary** (full texts in §12.1; each entry's verdict impact is stated there):
 
@@ -79,7 +79,7 @@ Every implementation declares a language revision `CLC-<major>.<minor>`; **this 
 ## Common pitfalls
 
 - **Trusting pre-1.15 printed counts** — text predating the CLC-1.15 cross-type audit says 120 vectors / `kind=intersect` (14); the audit added `intersect-011/-012/-013`, making 123 / (17) — the CLC-1.16 closeout added `params-053`–`params-062` (kind=entail), and the CLC-1.17 numeric-corner closeout added `params-063`–`params-070` (kind=entail) and `pb-044`–`pb-049`, so the current counts are 154 / entail (65), decide (63), intersect (17), syntax (9), with `param-bounds-vectors.json` at 49. The CLC-1.8 history row's "114 to 120" is correct for its time and stays.
-- **Quoting `CLC-1.15` as the declared revision** — the document has declared `CLC-1.19` since 2026-10-17; the 1.15 entry was the current claim until 2026-09-25. The `vectors.json` corpus count (154) is unchanged by CLC-1.18/1.19 — their corpora ship in separate files (`symmetry-vectors.json`, `scheme-declaration-vectors.json`, `quantity-vectors.json`, `string-domain-vectors.json`, `profile-declarations.json`).
+- **Quoting `CLC-1.15` as the declared revision** — the document has declared `CLC-1.20` since 2026-12-23 (CLC-1.19 was declared 2026-10-17 through 2026-12-22); the 1.15 entry was the current claim until 2026-09-25. The `vectors.json` corpus count (154) is unchanged by CLC-1.18/1.19 — their corpora ship in separate files (`symmetry-vectors.json`, `scheme-declaration-vectors.json`, `quantity-vectors.json`, `string-domain-vectors.json`, `profile-declarations.json`).
 - **Claiming CLC-E** — the corpus exists, but the class is withheld on principle (§12, P12).
 - **Assuming verdict stability on `param_bounds`-meet inputs across minors** — explicitly not guaranteed (§12.1).
 

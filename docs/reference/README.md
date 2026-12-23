@@ -77,9 +77,8 @@ Refer to `13-conformance` for the full, carefully-worded statement and to `Spec`
 
 ## Spec baseline
 
-`Spec baseline: c8e4daf5ac08833527e25e9cccfdda0e81b3232a` (tag
-`clc-v1.19`; the normative text last amended 2026-10-17, revisions CLC-1.16
-through CLC-1.19).
+`Spec baseline: CLC-1.20 working tree (last amended 2026-12-23); the previous
+baseline was tag clc-v1.19 (last amended 2026-10-17).`
 
 ---
 ← *This is the index.* · → continue with [`01-quickstart.md`](01-quickstart.md) · related: [`02-overview.md`](02-overview.md), [`13-conformance.md`](13-conformance.md)

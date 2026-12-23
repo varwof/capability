@@ -16,7 +16,7 @@ probe source is pinned at `register@ccd49cd`.
 
 | Probe | Carrier (revision) | What is projected | Cases | Main residuals |
 |---|---|---|---|---|
-| [`emilia-projection`](emilia-projection/) | `draft-schrock-ep-authorization-evidence-chain-08` §4; AEB-07 §5.2; CAID-05 §4.7 action shape | `EP-AEC-REQUIREMENT-v1` → `CLC-REQUIREMENT-v1`; AEB facts; CLC material action identity → §4.2 | 32/32 PASS | quorum role naming (`ep-quorum` vs `ep-human-authorization`), `status_required`, `subject_id_source`; **`required_bindings` is normalized to a derived fact without replacing the original quorum**. The probe does not parse or map a CAID wire identifier. |
+| [`emilia-projection`](emilia-projection/) | `draft-wei-schrock-clc-evidence-projection-00`; AEC-08 §4; AEB-07 §5.2; CAID-05 §4.7 action shape | `EP-AEC-REQUIREMENT-v1` → `CLC-REQUIREMENT-v1`; AEB facts; CLC material action identity → §4.2 | 46/46 PASS | quorum role naming (`ep-quorum` vs `ep-human-authorization`), `status_required`, `subject_id_source`; **`required_bindings` is normalized to a derived fact without replacing the original quorum**. The probe does not parse or map a CAID wire identifier. |
 | [`gilda-projection`](gilda-projection/) | checked against `draft-gilda-wimse-agent-audit-record-02` §5.3/§6.5 (now renamed `draft-gilda-audit-agent-audit-record-00`) | `decision.reported` × `evaluation.status` → CLC verdict; `unavailableInput` → residual | 6/6 PASS | conditions; `unavailableInput`; **`agreement` is a relation** between decision and effect |
 | [`oasnt-projection`](oasnt-projection/) | `draft-thallapelly-oasnt-02` §5.3, §6.2 | approval token → one Fact + an action binding (`adg`) | 13/13 PASS | `dsp`, `rqf`, `asl`, `int` (only via eligibility), `jti`, `exp`, nested parameters |
 
@@ -28,7 +28,7 @@ Evidence-side pattern: the projection target is
 
 | Probe | Carrier (revision) | What is projected | Cases | Main residuals |
 |---|---|---|---|---|
-| [`asor-authorization-projection`](asor-authorization-projection/) | `draft-asor-wimse-agent-delegation-chain-02` §3, §4.1, §4.2 | each `scope` → one Grant; `constraints[{key,max}]` → params; chain → `AuthorizeWithChain` | 7/7 PASS | `par_hash`, `del_depth`/`del_max_depth`, `delegation_mode`, principal standing, status/revocation; one token maps to **several** grants |
+| [`asor-authorization-projection`](asor-authorization-projection/) | `draft-asor-wimse-agent-delegation-chain-04` §3, §4.1, §4.2 | each `scope` → one Grant; `constraints[{key,max}]` → params; chain → `AuthorizeWithChain` | 7/7 PASS | `par_hash`, `del_depth`/`del_max_depth`, `delegation_mode`, principal standing, status/revocation; one token maps to **several** grants |
 | [`rar-authorization-projection`](rar-authorization-projection/) | RFC 9396 §2/§3 (`authorization_details`) | `type`+`actions` → Grants; type-specific fields → params | 4/4 PASS | `locations` (no slot), `datatypes`; actions multiply into grants |
 
 Authorization-side pattern: the target is **Grant + Operation**, and the
@@ -66,13 +66,15 @@ python3 tools/check_projection_cases.py --register-dir ../register \
   --demo-dir ../aic-capability-demo
 ```
 
-The current set contains 36 cases: 13 EMILIA requirement/action/binding-
-identity cases, 6 Gilda cases, 6 OASNT cases, 7 ASOR cases and 4 RAR cases.
-CI runs both the checked-in check and the fresh-source check. The 13
-EMILIA cases also run in Python and TypeScript against the same register
-fixture and must produce the same case IDs, `want` and `got` values. The
-Python/TypeScript implementation files used for that run are also pinned by
-SHA-256.
+The current set contains 116 probe cases: 46 EMILIA requirement/evidence/
+binding/schema/completeness cases (matching
+`draft-wei-schrock-clc-evidence-projection-00`), 6 Gilda cases, 13 OASNT
+cases, 7 ASOR cases, 4 RAR cases and 40 Izmaylov cases; a separate
+native-check assessment pins 9 cases.  CI runs both the checked-in check and
+the fresh-source check.  The EMILIA cases also run in Python and TypeScript
+against the same register fixture and must produce the same case IDs, `want`
+and `got` values.  The Python/TypeScript implementation files used for that
+run are pinned by SHA-256.
 
 ## Run them
 

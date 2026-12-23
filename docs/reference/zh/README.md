@@ -77,8 +77,7 @@
 
 ## 规范基线
 
-`Spec baseline: c8e4daf5ac08833527e25e9cccfdda0e81b3232a`（标签
-`clc-v1.19`；规范最后修订日期为 2026-10-17，涵盖 CLC-1.16 至 CLC-1.19）。
+`Spec baseline: CLC-1.20 working tree`（规范最后修订日期为 2026-12-23；此前基线为标签 `clc-v1.19`，最后修订 2026-10-17）。
 
 ---
 ← *本文件是索引。* · → 继续阅读 [`01-quickstart.md`](01-quickstart.md) · 相关：[`02-overview.md`](02-overview.md)、[`13-conformance.md`](13-conformance.md)

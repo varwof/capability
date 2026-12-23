@@ -108,11 +108,11 @@ CLC 与本仓的语料面向**第三方可用**，而不是作者专有：
 
 ## 当前语言版本
 
-本仓语言的当前修订为 **CLC-1.19**：规范在 §12.1 中声明该版本，并新增 scheme
+本仓语言的当前修订为 **CLC-1.20**：规范在 §12.1 中声明该版本；CLC-1.20 是修正版（通配符形状检查顺序与 raw/decoded 输入边界澄清），CLC-1.19 新增了 scheme
 declaration（§6.7），含四个声明域（`quantity`、`decimal-string`、`subdomain`、
 `path-prefix`）与两个原因代码（`unit_mismatch`、`unsupported_domain`）。三个消费方
 实现（`register` 的 Go、`aic-capability-demo` 的 Python/TypeScript）均声明
-**CLC-1.19**，并经 `*WithDomains` 入口（quantity、decimal-string、subdomain、
+**CLC-1.20**，并经 `*WithDomains` 入口（quantity、decimal-string、subdomain、
 path-prefix）实现 §6.7。**没有声明的输入行为与之前完全一致。** CLC-1.18 是
 **仅配置契约的修订**——它给绑定配置（binding-profile）契约增加两项义务
 （§13.8.1：宣称链检查之前必须声明传递性依据；绝不能把 union 轴报告为包含结果），
@@ -122,12 +122,10 @@ path-prefix）实现 §6.7。**没有声明的输入行为与之前完全一致�
 的 changelog 表。
 
 已发布的 Internet-Draft
-[`draft-wei-capability-language-core-00`](https://datatracker.ietf.org/doc/draft-wei-capability-language-core/)
-为 **CLC-1.15**。携带本仓文本（CLC-1.19）的 **-01** 版已在本地备好、尚未提交，它会消掉
-下面的差值。在 -01 发布之前，两者相差四版，其中 **CLC-1.16**（I-JSON 整数上界、前导 BOM
-拒绝、宿主数值载体归一化、§13.4.3 params 收窄决策表）**含裁决变更**。因此按 -00 文本
-实现的实现方，在该子集上与本仓行为不同，且在 §12.1 的 minor 门之下，面对标注为
-CLC-1.16 至 CLC-1.19 的输入会 fail-closed 拒绝。引用行为时请引**仓库版本**。
+[`draft-wei-capability-language-core-02`](https://datatracker.ietf.org/doc/draft-wei-capability-language-core/)
+为 **CLC-1.19**。携带本仓文本（CLC-1.20）的 **-03** 版已在本地准备、尚未提交；它加入
+CLC-1.20 的修正澄清（通配符形状检查顺序与输入边界措辞），除 `entail-007/008` 的原因码外
+不改变裁决。在 -03 发布前，请引**仓库版本**。
 
 **投影探针。** 五份载体草案——三份证据侧（EMILIA AEC、WIMSE 审计记录、OASNT）与两份
 授权侧（ASOR、OAuth RAR）——由小型可运行探针映射进 CLC，每份都记录了映射带不动的残余：

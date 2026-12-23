@@ -41,11 +41,11 @@ CLC-D 增加 `capability/data/_vectors/clc-d/containment-vectors.json`（64）�
 
 ## 4. Language Revision（§12.1）
 
-每个实现都声明语言修订 `CLC-<major>.<minor>`；**本文档声明 `CLC-1.19`**。输入（授权、操作、OCM）应当携带其编写时所依据的修订；**未携带修订的输入视为 `CLC-1.0`**。
+每个实现都声明语言修订 `CLC-<major>.<minor>`；**本文档声明 `CLC-1.20`**。输入（授权、操作、OCM）应当携带其编写时所依据的修订；**未携带修订的输入视为 `CLC-1.0`**。
 
 - **兼容读取：** 输入声明的 major 与实现相同，且 minor ≤ 实现自身的 minor 时，实现可以求值（CLC-1.3 实现读取 1.0–1.3，不读取 1.4 或 2.0）。
 - **不兼容读取必须失败关闭** → `deny("unsupported_language_revision")`，并在任何 §9.1 层**之前**解析；不降级，也不先警告再放行（[`revision-002`](../../../data/_vectors/clc-v1/vectors.json)；正向示例见 [`revision-001`](../../../data/_vectors/clc-v1/vectors.json)）。
-- **CLC-A 一致性与 minor 门禁是同一规则的两面**（§12.1）：声明 CLC-A 意味着实现所声明修订的语义——宣传 `CLC-1.19` 就必须实现 `param_bounds`（文法 + §6.6 meet）、`Resolve`、`ConstraintUnion` 和 §6.2 规范化，而不只是接受它们的输入。落后的实现应声明旧修订，并通过门禁拒绝更新输入；它不得声明高于自身实现能力的修订，也不得在拒绝自身所声明修订的格式正确输入时，仍声明 CLC-A。
+- **CLC-A 一致性与 minor 门禁是同一规则的两面**（§12.1）：声明 CLC-A 意味着实现所声明修订的语义——宣传 `CLC-1.20` 就必须实现 `param_bounds`（文法 + §6.6 meet）、`Resolve`、`ConstraintUnion` 和 §6.2 规范化，而不只是接受它们的输入。落后的实现应声明旧修订，并通过门禁拒绝更新输入；它不得声明高于自身实现能力的修订，也不得在拒绝自身所声明修订的格式正确输入时，仍声明 CLC-A。
 
 **逐修订摘要**（完整文本见 §12.1；各项对判定的影响均在该处说明）：
 
@@ -79,7 +79,7 @@ CLC-D 增加 `capability/data/_vectors/clc-d/containment-vectors.json`（64）�
 ## 常见误区
 
 - **沿用 1.15 之前的旧计数**——CLC-1.15 跨型审计之前的文本写 120 个向量 / `kind=intersect`（14）；审计新增 `intersect-011/-012/-013` 后为 123 /（17）；CLC-1.16 收官再增 `params-053`–`params-062`（kind=entail），CLC-1.17 数值角点收官又增 `params-063`–`params-070`（kind=entail）与 `pb-044`–`pb-049`，当前计数为 154 / entail（65）、decide（63）、intersect（17）、syntax（9），`param-bounds-vectors.json` 为 49。修订历史 CLC-1.8 行的"114 to 120"是当时事实，保留不改。
-- **仍把 `CLC-1.15` 当作本文档声明的修订**——自 2026-10-17 起本文档声明 `CLC-1.19`；1.15 的声明在 2026-09-25 之前有效。CLC-1.18/1.19 没有改变 `vectors.json` 的计数（仍为 154）——它们的语料在独立文件中（`symmetry-vectors.json`、`scheme-declaration-vectors.json`、`quantity-vectors.json`、`string-domain-vectors.json`、`profile-declarations.json`）。
+- **仍把 `CLC-1.15` 当作本文档声明的修订**——自 2026-12-23 起本文档声明 `CLC-1.20`（CLC-1.19 自 2026-10-17 起声明）；1.15 的声明在 2026-09-25 之前有效。CLC-1.18/1.19 没有改变 `vectors.json` 的计数（仍为 154）——它们的语料在独立文件中（`symmetry-vectors.json`、`scheme-declaration-vectors.json`、`quantity-vectors.json`、`string-domain-vectors.json`、`profile-declarations.json`）。
 - **声明 CLC-E**——语料库已经存在，但该类别出于原则暂不声明（§12、P12）。
 - **假设各 minor 的 `param_bounds` meet 输入判定稳定**——规范明确不保证（§12.1）。
 
