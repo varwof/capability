@@ -19,9 +19,10 @@
     "cmd/izmaylov-projection-probe/testdata/izmaylov-conditions-fixture-v1.json": "2063d24834dfa8dc542fa38db033deeaf28aba88c4b73eb11c874615ea59223c",
     "cmd/izmaylov-projection-probe/testdata/izmaylov-log-inclusion-fixture-v1.json": "178736e4a31d0d6b50e8c31a285e77597b0170109d3843b6cc8a8e0da9933f6c",
     "cmd/izmaylov-projection-probe/testdata/izmaylov-log-consistency-fixture-v1.json": "74f70077581ba05e4cfb2fe22ae40ade7b10b9163149680162d3735c2315b262",
-    "cmd/emilia-projection-probe/testdata/emilia-binding-fixture-v2.json": "1b62c69cec240ac04f88dcd1dcabc54d644b687c0eebd4c01597b6def2312a7d"
+    "cmd/emilia-projection-probe/testdata/emilia-binding-fixture-v2.json": "1b62c69cec240ac04f88dcd1dcabc54d644b687c0eebd4c01597b6def2312a7d",
+    "cmd/mcp-projection-probe/main.go": "e0d842c5206a11642a89efbbfb6f4081a0d64ca157036fc32b6abc7ca44eb941"
   },
-  "total_cases": 116,
+  "total_cases": 120,
   "cross_language_binding": {
     "case_set": "emilia-projection",
     "fixture": "cmd/emilia-projection-probe/testdata/emilia-binding-fixture-v1.json",
@@ -57,52 +58,236 @@
       "output_sha256": "8917ba8acfbda7cbcb04a4cc0083abd753c302aaa75bc53535a699eb819e707e",
       "command": "go run ./cmd/emilia-projection-probe",
       "cases": [
-        {"id": "EMI-PROJ-001", "want": "match", "got": "match"},
-        {"id": "EMI-PROJ-002", "want": "sha-256:c55a4dae12bfdc8e283d0006ee71cedf5acf04447380b628af490f8f66d3c3fc", "got": "sha-256:c55a4dae12bfdc8e283d0006ee71cedf5acf04447380b628af490f8f66d3c3fc"},
-        {"id": "EMI-PROJ-003", "want": "sha-256:90da16ad7e18f56fa5c4978f8e66a8f6249b7d3084ea93e8765a5ac763b3325c", "got": "sha-256:90da16ad7e18f56fa5c4978f8e66a8f6249b7d3084ea93e8765a5ac763b3325c"},
-        {"id": "EMI-PROJ-004", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-005", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-006", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-007", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-008", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-009", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-010", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-011", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-012", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-013", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-014", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-015", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-016", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-017", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-018", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-PROJ-019", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-AEC-001", "want": "SATISFIED", "got": "SATISFIED"},
-        {"id": "EMI-AEC-002", "want": "UNSATISFIED/quorum:distinct_subjects=1<threshold=2", "got": "UNSATISFIED/quorum:distinct_subjects=1<threshold=2"},
-        {"id": "EMI-AEC-003", "want": "UNSATISFIED/freshness:stale", "got": "UNSATISFIED/freshness:stale"},
-        {"id": "EMI-AEC-004", "want": "UNSATISFIED/requirement:expression_false", "got": "UNSATISFIED/requirement:expression_false"},
-        {"id": "EMI-AEC-005", "want": "UNSATISFIED/requirement:expression_false", "got": "UNSATISFIED/requirement:expression_false"},
-        {"id": "EMI-CAID-001", "want": "MATCH", "got": "MATCH"},
-        {"id": "EMI-CAID-002", "want": "NOT_EQUIVALENT", "got": "NOT_EQUIVALENT"},
-        {"id": "EMI-BIND-001", "want": "wy00iyR8vT7-WXT-kVbBJjVW16FINmmvDmhy2FGO5hY", "got": "wy00iyR8vT7-WXT-kVbBJjVW16FINmmvDmhy2FGO5hY"},
-        {"id": "EMI-BIND-007", "want": "unchanged", "got": "unchanged"},
-        {"id": "EMI-BIND-008", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-BIND-009", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-BIND-010", "want": "rejected", "got": "rejected"},
-        {"id": "EMI-BIND-002", "want": "different", "got": "different"},
-        {"id": "EMI-BIND-003", "want": "different", "got": "different"},
-        {"id": "EMI-BIND-004", "want": "different", "got": "different"},
-        {"id": "EMI-BIND-005", "want": "different", "got": "different"},
-        {"id": "EMI-BIND-006", "want": "opaque-subject-accepted", "got": "opaque-subject-accepted"},
-        {"id": "EMI-BIND-011", "want": "eMgM0gUtM5K0aH-x5ykSP0FrrKNUK8zTfaPd9DmDqJg", "got": "eMgM0gUtM5K0aH-x5ykSP0FrrKNUK8zTfaPd9DmDqJg"},
-        {"id": "EMI-BIND-012", "want": "repeats-kept", "got": "repeats-kept"},
-        {"id": "EMI-SCHEMA-001", "want": "accept", "got": "accept"},
-        {"id": "EMI-SCHEMA-002", "want": "reject", "got": "reject"},
-        {"id": "EMI-SCHEMA-003", "want": "reject", "got": "reject"},
-        {"id": "EMI-SCHEMA-004", "want": "reject", "got": "reject"},
-        {"id": "EMI-SCHEMA-005", "want": "reject", "got": "reject"},
-        {"id": "EMI-COMP-001", "want": "reject", "got": "reject"},
-        {"id": "EMI-COMP-002", "want": "reject", "got": "reject"},
-        {"id": "EMI-COMP-003", "want": "accept", "got": "accept"}
+        {
+          "id": "EMI-PROJ-001",
+          "want": "match",
+          "got": "match"
+        },
+        {
+          "id": "EMI-PROJ-002",
+          "want": "sha-256:c55a4dae12bfdc8e283d0006ee71cedf5acf04447380b628af490f8f66d3c3fc",
+          "got": "sha-256:c55a4dae12bfdc8e283d0006ee71cedf5acf04447380b628af490f8f66d3c3fc"
+        },
+        {
+          "id": "EMI-PROJ-003",
+          "want": "sha-256:90da16ad7e18f56fa5c4978f8e66a8f6249b7d3084ea93e8765a5ac763b3325c",
+          "got": "sha-256:90da16ad7e18f56fa5c4978f8e66a8f6249b7d3084ea93e8765a5ac763b3325c"
+        },
+        {
+          "id": "EMI-PROJ-004",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-005",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-006",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-007",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-008",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-009",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-010",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-011",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-012",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-013",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-014",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-015",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-016",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-017",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-018",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-PROJ-019",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-AEC-001",
+          "want": "SATISFIED",
+          "got": "SATISFIED"
+        },
+        {
+          "id": "EMI-AEC-002",
+          "want": "UNSATISFIED/quorum:distinct_subjects=1<threshold=2",
+          "got": "UNSATISFIED/quorum:distinct_subjects=1<threshold=2"
+        },
+        {
+          "id": "EMI-AEC-003",
+          "want": "UNSATISFIED/freshness:stale",
+          "got": "UNSATISFIED/freshness:stale"
+        },
+        {
+          "id": "EMI-AEC-004",
+          "want": "UNSATISFIED/requirement:expression_false",
+          "got": "UNSATISFIED/requirement:expression_false"
+        },
+        {
+          "id": "EMI-AEC-005",
+          "want": "UNSATISFIED/requirement:expression_false",
+          "got": "UNSATISFIED/requirement:expression_false"
+        },
+        {
+          "id": "EMI-CAID-001",
+          "want": "MATCH",
+          "got": "MATCH"
+        },
+        {
+          "id": "EMI-CAID-002",
+          "want": "NOT_EQUIVALENT",
+          "got": "NOT_EQUIVALENT"
+        },
+        {
+          "id": "EMI-BIND-001",
+          "want": "wy00iyR8vT7-WXT-kVbBJjVW16FINmmvDmhy2FGO5hY",
+          "got": "wy00iyR8vT7-WXT-kVbBJjVW16FINmmvDmhy2FGO5hY"
+        },
+        {
+          "id": "EMI-BIND-007",
+          "want": "unchanged",
+          "got": "unchanged"
+        },
+        {
+          "id": "EMI-BIND-008",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-BIND-009",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-BIND-010",
+          "want": "rejected",
+          "got": "rejected"
+        },
+        {
+          "id": "EMI-BIND-002",
+          "want": "different",
+          "got": "different"
+        },
+        {
+          "id": "EMI-BIND-003",
+          "want": "different",
+          "got": "different"
+        },
+        {
+          "id": "EMI-BIND-004",
+          "want": "different",
+          "got": "different"
+        },
+        {
+          "id": "EMI-BIND-005",
+          "want": "different",
+          "got": "different"
+        },
+        {
+          "id": "EMI-BIND-006",
+          "want": "opaque-subject-accepted",
+          "got": "opaque-subject-accepted"
+        },
+        {
+          "id": "EMI-BIND-011",
+          "want": "eMgM0gUtM5K0aH-x5ykSP0FrrKNUK8zTfaPd9DmDqJg",
+          "got": "eMgM0gUtM5K0aH-x5ykSP0FrrKNUK8zTfaPd9DmDqJg"
+        },
+        {
+          "id": "EMI-BIND-012",
+          "want": "repeats-kept",
+          "got": "repeats-kept"
+        },
+        {
+          "id": "EMI-SCHEMA-001",
+          "want": "accept",
+          "got": "accept"
+        },
+        {
+          "id": "EMI-SCHEMA-002",
+          "want": "reject",
+          "got": "reject"
+        },
+        {
+          "id": "EMI-SCHEMA-003",
+          "want": "reject",
+          "got": "reject"
+        },
+        {
+          "id": "EMI-SCHEMA-004",
+          "want": "reject",
+          "got": "reject"
+        },
+        {
+          "id": "EMI-SCHEMA-005",
+          "want": "reject",
+          "got": "reject"
+        },
+        {
+          "id": "EMI-COMP-001",
+          "want": "reject",
+          "got": "reject"
+        },
+        {
+          "id": "EMI-COMP-002",
+          "want": "reject",
+          "got": "reject"
+        },
+        {
+          "id": "EMI-COMP-003",
+          "want": "accept",
+          "got": "accept"
+        }
       ]
     },
     "gilda-projection": {
@@ -110,12 +295,36 @@
       "output_sha256": "4199f197366da8df72b5dd86a2dc5464d3120e23477d6e1253b78713d88245c3",
       "command": "go run ./cmd/gilda-projection-probe",
       "cases": [
-        {"id": "GIL-001", "want": "allow", "got": "allow"},
-        {"id": "GIL-002", "want": "allow_unresolved", "got": "allow_unresolved"},
-        {"id": "GIL-003", "want": "deny", "got": "deny"},
-        {"id": "GIL-004", "want": "allow_unresolved", "got": "allow_unresolved"},
-        {"id": "GIL-005", "want": "deny", "got": "deny"},
-        {"id": "GIL-006", "want": "allow", "got": "allow"}
+        {
+          "id": "GIL-001",
+          "want": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "GIL-002",
+          "want": "allow_unresolved",
+          "got": "allow_unresolved"
+        },
+        {
+          "id": "GIL-003",
+          "want": "deny",
+          "got": "deny"
+        },
+        {
+          "id": "GIL-004",
+          "want": "allow_unresolved",
+          "got": "allow_unresolved"
+        },
+        {
+          "id": "GIL-005",
+          "want": "deny",
+          "got": "deny"
+        },
+        {
+          "id": "GIL-006",
+          "want": "allow",
+          "got": "allow"
+        }
       ]
     },
     "oasnt-projection": {
@@ -123,19 +332,71 @@
       "output_sha256": "bf49cc630b75c630587d2c067de63834134b7f04d33e61d18e5a692180f3e557",
       "command": "go run ./cmd/oasnt-projection-probe",
       "cases": [
-        {"id": "OAS-ADG-001", "want": "MATCH", "got": "MATCH"},
-        {"id": "OAS-ADG-002", "want": "NOT_EQUIVALENT", "got": "NOT_EQUIVALENT"},
-        {"id": "OAS-ADG-003", "want": "NOT_EQUIVALENT", "got": "NOT_EQUIVALENT"},
-        {"id": "OAS-NCHECK-001", "want": "validity=success,integrity=success,action=MATCH,complete=true,eligible=true", "got": "validity=success,integrity=success,action=MATCH,complete=true,eligible=true"},
-        {"id": "OAS-NCHECK-002", "want": "validity=success,integrity=failed,action=MATCH,complete=true,eligible=false", "got": "validity=success,integrity=failed,action=MATCH,complete=true,eligible=false"},
-        {"id": "OAS-NCHECK-003", "want": "validity=success,integrity=unavailable,action=MATCH,complete=true,eligible=false", "got": "validity=success,integrity=unavailable,action=MATCH,complete=true,eligible=false"},
-        {"id": "OAS-NCHECK-004", "want": "validity=failed,integrity=success,action=MATCH,complete=true,eligible=false", "got": "validity=failed,integrity=success,action=MATCH,complete=true,eligible=false"},
-        {"id": "OAS-NCHECK-005", "want": "validity=unavailable,integrity=success,action=MATCH,complete=true,eligible=false", "got": "validity=unavailable,integrity=success,action=MATCH,complete=true,eligible=false"},
-        {"id": "OAS-NCHECK-006", "want": "validity=success,integrity=missing,action=MATCH,complete=false,eligible=false", "got": "validity=success,integrity=missing,action=MATCH,complete=false,eligible=false"},
-        {"id": "OAS-NCHECK-007", "want": "validity=success,integrity=success,action=MISMATCH,complete=true,eligible=false", "got": "validity=success,integrity=success,action=MISMATCH,complete=true,eligible=false"},
-        {"id": "OAS-FACT-001", "want": "SATISFIED", "got": "SATISFIED"},
-        {"id": "OAS-FACT-002", "want": "UNSATISFIED", "got": "UNSATISFIED"},
-        {"id": "OAS-FACT-003", "want": "UNSATISFIED", "got": "UNSATISFIED"}
+        {
+          "id": "OAS-ADG-001",
+          "want": "MATCH",
+          "got": "MATCH"
+        },
+        {
+          "id": "OAS-ADG-002",
+          "want": "NOT_EQUIVALENT",
+          "got": "NOT_EQUIVALENT"
+        },
+        {
+          "id": "OAS-ADG-003",
+          "want": "NOT_EQUIVALENT",
+          "got": "NOT_EQUIVALENT"
+        },
+        {
+          "id": "OAS-NCHECK-001",
+          "want": "validity=success,integrity=success,action=MATCH,complete=true,eligible=true",
+          "got": "validity=success,integrity=success,action=MATCH,complete=true,eligible=true"
+        },
+        {
+          "id": "OAS-NCHECK-002",
+          "want": "validity=success,integrity=failed,action=MATCH,complete=true,eligible=false",
+          "got": "validity=success,integrity=failed,action=MATCH,complete=true,eligible=false"
+        },
+        {
+          "id": "OAS-NCHECK-003",
+          "want": "validity=success,integrity=unavailable,action=MATCH,complete=true,eligible=false",
+          "got": "validity=success,integrity=unavailable,action=MATCH,complete=true,eligible=false"
+        },
+        {
+          "id": "OAS-NCHECK-004",
+          "want": "validity=failed,integrity=success,action=MATCH,complete=true,eligible=false",
+          "got": "validity=failed,integrity=success,action=MATCH,complete=true,eligible=false"
+        },
+        {
+          "id": "OAS-NCHECK-005",
+          "want": "validity=unavailable,integrity=success,action=MATCH,complete=true,eligible=false",
+          "got": "validity=unavailable,integrity=success,action=MATCH,complete=true,eligible=false"
+        },
+        {
+          "id": "OAS-NCHECK-006",
+          "want": "validity=success,integrity=missing,action=MATCH,complete=false,eligible=false",
+          "got": "validity=success,integrity=missing,action=MATCH,complete=false,eligible=false"
+        },
+        {
+          "id": "OAS-NCHECK-007",
+          "want": "validity=success,integrity=success,action=MISMATCH,complete=true,eligible=false",
+          "got": "validity=success,integrity=success,action=MISMATCH,complete=true,eligible=false"
+        },
+        {
+          "id": "OAS-FACT-001",
+          "want": "SATISFIED",
+          "got": "SATISFIED"
+        },
+        {
+          "id": "OAS-FACT-002",
+          "want": "UNSATISFIED",
+          "got": "UNSATISFIED"
+        },
+        {
+          "id": "OAS-FACT-003",
+          "want": "UNSATISFIED",
+          "got": "UNSATISFIED"
+        }
       ]
     },
     "asor-authorization-projection": {
@@ -143,13 +404,41 @@
       "output_sha256": "4696189de41cac200c8277b665806839792c22d2b2852ce6935da2e136e94b6a",
       "command": "go run ./cmd/asor-projection-probe",
       "cases": [
-        {"id": "ASOR-001", "want": "grants=3,exact=true", "got": "grants=3,exact=true"},
-        {"id": "ASOR-002", "want": "grants=1,exact=true", "got": "grants=1,exact=true"},
-        {"id": "ASOR-003", "want": "contains=true", "got": "contains=true"},
-        {"id": "ASOR-004", "want": "allow", "got": "allow"},
-        {"id": "ASOR-005", "want": "allow", "got": "allow"},
-        {"id": "ASOR-006", "want": "deny/params_exceed_grant", "got": "deny/params_exceed_grant"},
-        {"id": "ASOR-007", "want": "no-chain", "got": "no-chain"}
+        {
+          "id": "ASOR-001",
+          "want": "grants=3,exact=true",
+          "got": "grants=3,exact=true"
+        },
+        {
+          "id": "ASOR-002",
+          "want": "grants=1,exact=true",
+          "got": "grants=1,exact=true"
+        },
+        {
+          "id": "ASOR-003",
+          "want": "contains=true",
+          "got": "contains=true"
+        },
+        {
+          "id": "ASOR-004",
+          "want": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "ASOR-005",
+          "want": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "ASOR-006",
+          "want": "deny/params_exceed_grant",
+          "got": "deny/params_exceed_grant"
+        },
+        {
+          "id": "ASOR-007",
+          "want": "no-chain",
+          "got": "no-chain"
+        }
       ]
     },
     "rar-authorization-projection": {
@@ -157,10 +446,26 @@
       "output_sha256": "63a6bf5470970f9a3a768dc1d984e73970713cdd4c4a4d795c542d2a02973f9c",
       "command": "go run ./cmd/rar-projection-probe",
       "cases": [
-        {"id": "RAR-001", "want": "allow", "got": "allow"},
-        {"id": "RAR-002", "want": "deny/params_exceed_grant", "got": "deny/params_exceed_grant"},
-        {"id": "RAR-003", "want": "deny/not_in_enum", "got": "deny/not_in_enum"},
-        {"id": "RAR-004", "want": "allow", "got": "allow"}
+        {
+          "id": "RAR-001",
+          "want": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "RAR-002",
+          "want": "deny/params_exceed_grant",
+          "got": "deny/params_exceed_grant"
+        },
+        {
+          "id": "RAR-003",
+          "want": "deny/not_in_enum",
+          "got": "deny/not_in_enum"
+        },
+        {
+          "id": "RAR-004",
+          "want": "allow",
+          "got": "allow"
+        }
       ]
     },
     "izmaylov-projection": {
@@ -168,46 +473,233 @@
       "output_sha256": "23b978f5cf440cfe4718a90f30c972664b2679074df37f7a8ff4a17c4039abbb",
       "command": "go run ./cmd/izmaylov-projection-probe",
       "cases": [
-        {"id": "IZM-SIG-001", "want": "problem=none,verified=all,eligible=true,satisfaction=SATISFIED", "got": "problem=none,verified=all,eligible=true,satisfaction=SATISFIED"},
-        {"id": "IZM-SIG-002", "want": "problem=found,verified=all,eligible=false,satisfaction=UNSATISFIED", "got": "problem=found,verified=all,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-SIG-003", "want": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED", "got": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-SIG-004", "want": "problem=found,verified=all,eligible=false,satisfaction=UNSATISFIED", "got": "problem=found,verified=all,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-SIG-005", "want": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED", "got": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-SIG-006", "want": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED", "got": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-SIG-007", "want": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED", "got": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-PERM-001", "want": "findings=none,eligible=true,satisfaction=SATISFIED", "got": "findings=none,eligible=true,satisfaction=SATISFIED"},
-        {"id": "IZM-PERM-002", "want": "findings=over-period-limit,eligible=false,satisfaction=UNSATISFIED", "got": "findings=over-period-limit,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-PERM-003", "want": "findings=over-each-limit+over-period-limit,eligible=false,satisfaction=UNSATISFIED", "got": "findings=over-each-limit+over-period-limit,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-PERM-004", "want": "findings=over-count-limit,eligible=false,satisfaction=UNSATISFIED", "got": "findings=over-count-limit,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-PERM-005", "want": "findings=action-not-allowed,eligible=false,satisfaction=UNSATISFIED", "got": "findings=action-not-allowed,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-PERM-006", "want": "findings=action-not-allowed+prohibited,eligible=false,satisfaction=UNSATISFIED", "got": "findings=action-not-allowed+prohibited,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-PERM-007", "want": "findings=party-not-allowed,eligible=false,satisfaction=UNSATISFIED", "got": "findings=party-not-allowed,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-PERM-008", "want": "findings=outside-valid-time,eligible=false,satisfaction=UNSATISFIED", "got": "findings=outside-valid-time,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-PERM-009", "want": "findings=amount-missing,eligible=false,satisfaction=UNSATISFIED", "got": "findings=amount-missing,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-PERM-010", "want": "findings=limits-unavailable,eligible=false,satisfaction=UNSATISFIED", "got": "findings=limits-unavailable,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-COND-001", "want": "findings=none,eligible=true,satisfaction=SATISFIED", "got": "findings=none,eligible=true,satisfaction=SATISFIED"},
-        {"id": "IZM-COND-002", "want": "findings=countersignature-missing,eligible=false,satisfaction=UNSATISFIED", "got": "findings=countersignature-missing,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-COND-003", "want": "findings=none,eligible=true,satisfaction=SATISFIED", "got": "findings=none,eligible=true,satisfaction=SATISFIED"},
-        {"id": "IZM-COND-004", "want": "findings=countersignature-not-possible,eligible=false,satisfaction=UNSATISFIED", "got": "findings=countersignature-not-possible,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-COND-005", "want": "findings=approval-missing,eligible=false,satisfaction=UNSATISFIED", "got": "findings=approval-missing,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-COND-006", "want": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED", "got": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-COND-007", "want": "findings=approval-reused,eligible=false,satisfaction=UNSATISFIED", "got": "findings=approval-reused,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-COND-008", "want": "findings=approval-dated-after-stub,eligible=false,satisfaction=UNSATISFIED", "got": "findings=approval-dated-after-stub,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-COND-009", "want": "findings=approval-unavailable,eligible=false,satisfaction=UNSATISFIED", "got": "findings=approval-unavailable,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-COND-010", "want": "findings=after-cancellation,eligible=false,satisfaction=UNSATISFIED", "got": "findings=after-cancellation,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-COND-011", "want": "findings=none,eligible=true,satisfaction=SATISFIED", "got": "findings=none,eligible=true,satisfaction=SATISFIED"},
-        {"id": "IZM-COND-012", "want": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED", "got": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-COND-013", "want": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED", "got": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-LOG-001", "want": "findings=none,eligible=true,satisfaction=SATISFIED", "got": "findings=none,eligible=true,satisfaction=SATISFIED"},
-        {"id": "IZM-LOG-002", "want": "findings=inclusion-mismatch,eligible=false,satisfaction=UNSATISFIED", "got": "findings=inclusion-mismatch,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-LOG-003", "want": "findings=inclusion-mismatch,eligible=false,satisfaction=UNSATISFIED", "got": "findings=inclusion-mismatch,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-LOG-004", "want": "findings=inclusion-unavailable,eligible=false,satisfaction=UNSATISFIED", "got": "findings=inclusion-unavailable,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-LOG-005", "want": "findings=inclusion-invalid,eligible=false,satisfaction=UNSATISFIED", "got": "findings=inclusion-invalid,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-APPEND-001", "want": "findings=none,eligible=true,satisfaction=SATISFIED", "got": "findings=none,eligible=true,satisfaction=SATISFIED"},
-        {"id": "IZM-APPEND-002", "want": "findings=consistency-mismatch,eligible=false,satisfaction=UNSATISFIED", "got": "findings=consistency-mismatch,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-APPEND-003", "want": "findings=consistency-truncated,eligible=false,satisfaction=UNSATISFIED", "got": "findings=consistency-truncated,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-APPEND-004", "want": "findings=consistency-unavailable,eligible=false,satisfaction=UNSATISFIED", "got": "findings=consistency-unavailable,eligible=false,satisfaction=UNSATISFIED"},
-        {"id": "IZM-APPEND-005", "want": "findings=consistency-mismatch,eligible=false,satisfaction=UNSATISFIED", "got": "findings=consistency-mismatch,eligible=false,satisfaction=UNSATISFIED"}
+        {
+          "id": "IZM-SIG-001",
+          "want": "problem=none,verified=all,eligible=true,satisfaction=SATISFIED",
+          "got": "problem=none,verified=all,eligible=true,satisfaction=SATISFIED"
+        },
+        {
+          "id": "IZM-SIG-002",
+          "want": "problem=found,verified=all,eligible=false,satisfaction=UNSATISFIED",
+          "got": "problem=found,verified=all,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-SIG-003",
+          "want": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED",
+          "got": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-SIG-004",
+          "want": "problem=found,verified=all,eligible=false,satisfaction=UNSATISFIED",
+          "got": "problem=found,verified=all,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-SIG-005",
+          "want": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED",
+          "got": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-SIG-006",
+          "want": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED",
+          "got": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-SIG-007",
+          "want": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED",
+          "got": "problem=none,verified=partial,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-PERM-001",
+          "want": "findings=none,eligible=true,satisfaction=SATISFIED",
+          "got": "findings=none,eligible=true,satisfaction=SATISFIED"
+        },
+        {
+          "id": "IZM-PERM-002",
+          "want": "findings=over-period-limit,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=over-period-limit,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-PERM-003",
+          "want": "findings=over-each-limit+over-period-limit,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=over-each-limit+over-period-limit,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-PERM-004",
+          "want": "findings=over-count-limit,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=over-count-limit,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-PERM-005",
+          "want": "findings=action-not-allowed,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=action-not-allowed,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-PERM-006",
+          "want": "findings=action-not-allowed+prohibited,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=action-not-allowed+prohibited,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-PERM-007",
+          "want": "findings=party-not-allowed,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=party-not-allowed,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-PERM-008",
+          "want": "findings=outside-valid-time,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=outside-valid-time,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-PERM-009",
+          "want": "findings=amount-missing,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=amount-missing,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-PERM-010",
+          "want": "findings=limits-unavailable,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=limits-unavailable,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-COND-001",
+          "want": "findings=none,eligible=true,satisfaction=SATISFIED",
+          "got": "findings=none,eligible=true,satisfaction=SATISFIED"
+        },
+        {
+          "id": "IZM-COND-002",
+          "want": "findings=countersignature-missing,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=countersignature-missing,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-COND-003",
+          "want": "findings=none,eligible=true,satisfaction=SATISFIED",
+          "got": "findings=none,eligible=true,satisfaction=SATISFIED"
+        },
+        {
+          "id": "IZM-COND-004",
+          "want": "findings=countersignature-not-possible,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=countersignature-not-possible,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-COND-005",
+          "want": "findings=approval-missing,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=approval-missing,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-COND-006",
+          "want": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-COND-007",
+          "want": "findings=approval-reused,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=approval-reused,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-COND-008",
+          "want": "findings=approval-dated-after-stub,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=approval-dated-after-stub,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-COND-009",
+          "want": "findings=approval-unavailable,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=approval-unavailable,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-COND-010",
+          "want": "findings=after-cancellation,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=after-cancellation,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-COND-011",
+          "want": "findings=none,eligible=true,satisfaction=SATISFIED",
+          "got": "findings=none,eligible=true,satisfaction=SATISFIED"
+        },
+        {
+          "id": "IZM-COND-012",
+          "want": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-COND-013",
+          "want": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=approval-mismatch,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-LOG-001",
+          "want": "findings=none,eligible=true,satisfaction=SATISFIED",
+          "got": "findings=none,eligible=true,satisfaction=SATISFIED"
+        },
+        {
+          "id": "IZM-LOG-002",
+          "want": "findings=inclusion-mismatch,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=inclusion-mismatch,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-LOG-003",
+          "want": "findings=inclusion-mismatch,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=inclusion-mismatch,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-LOG-004",
+          "want": "findings=inclusion-unavailable,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=inclusion-unavailable,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-LOG-005",
+          "want": "findings=inclusion-invalid,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=inclusion-invalid,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-APPEND-001",
+          "want": "findings=none,eligible=true,satisfaction=SATISFIED",
+          "got": "findings=none,eligible=true,satisfaction=SATISFIED"
+        },
+        {
+          "id": "IZM-APPEND-002",
+          "want": "findings=consistency-mismatch,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=consistency-mismatch,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-APPEND-003",
+          "want": "findings=consistency-truncated,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=consistency-truncated,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-APPEND-004",
+          "want": "findings=consistency-unavailable,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=consistency-unavailable,eligible=false,satisfaction=UNSATISFIED"
+        },
+        {
+          "id": "IZM-APPEND-005",
+          "want": "findings=consistency-mismatch,eligible=false,satisfaction=UNSATISFIED",
+          "got": "findings=consistency-mismatch,eligible=false,satisfaction=UNSATISFIED"
+        }
+      ]
+    },
+    "mcp-projection": {
+      "output": "contrib/mcp-projection/out-probe.txt",
+      "output_sha256": "540e30ce9b69a4a97bfe0c4d334f63991673b854729c6b1728f5096b510e9dc5",
+      "command": "go run ./cmd/mcp-projection-probe",
+      "cases": [
+        {
+          "id": "MCP-001",
+          "want": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "MCP-002",
+          "want": "deny/not_in_enum",
+          "got": "deny/not_in_enum"
+        },
+        {
+          "id": "MCP-003",
+          "want": "deny/params_exceed_grant",
+          "got": "deny/params_exceed_grant"
+        },
+        {
+          "id": "MCP-004",
+          "want": "deny/not_in_enum",
+          "got": "deny/not_in_enum"
+        }
       ]
     }
   },
@@ -243,15 +735,51 @@
       }
     },
     "cases": [
-      {"id": "NCA-001", "want": "complete=true,missing=0,unexpected=0,conflicting=0", "got": "complete=true,missing=0,unexpected=0,conflicting=0"},
-      {"id": "NCA-002", "want": "complete=false,missing=1,unexpected=0,conflicting=0", "got": "complete=false,missing=1,unexpected=0,conflicting=0"},
-      {"id": "NCA-003", "want": "complete=false,missing=0,unexpected=1,conflicting=0", "got": "complete=false,missing=0,unexpected=1,conflicting=0"},
-      {"id": "NCA-004", "want": "complete=false,missing=0,unexpected=0,conflicting=1", "got": "complete=false,missing=0,unexpected=0,conflicting=1"},
-      {"id": "NCA-005", "want": "complete=false,missing=0,unexpected=0,conflicting=0", "got": "complete=false,missing=0,unexpected=0,conflicting=0"},
-      {"id": "NCA-006", "want": "complete=true,missing=0,unexpected=0,conflicting=0", "got": "complete=true,missing=0,unexpected=0,conflicting=0"},
-      {"id": "NCA-007", "want": "complete=true,missing=0,unexpected=0,conflicting=0", "got": "complete=true,missing=0,unexpected=0,conflicting=0"},
-      {"id": "NCA-008", "want": "complete=true,missing=0,unexpected=0,conflicting=0", "got": "complete=true,missing=0,unexpected=0,conflicting=0"},
-      {"id": "NCA-009", "want": "complete=false,missing=1,unexpected=1,conflicting=0", "got": "complete=false,missing=1,unexpected=1,conflicting=0"}
+      {
+        "id": "NCA-001",
+        "want": "complete=true,missing=0,unexpected=0,conflicting=0",
+        "got": "complete=true,missing=0,unexpected=0,conflicting=0"
+      },
+      {
+        "id": "NCA-002",
+        "want": "complete=false,missing=1,unexpected=0,conflicting=0",
+        "got": "complete=false,missing=1,unexpected=0,conflicting=0"
+      },
+      {
+        "id": "NCA-003",
+        "want": "complete=false,missing=0,unexpected=1,conflicting=0",
+        "got": "complete=false,missing=0,unexpected=1,conflicting=0"
+      },
+      {
+        "id": "NCA-004",
+        "want": "complete=false,missing=0,unexpected=0,conflicting=1",
+        "got": "complete=false,missing=0,unexpected=0,conflicting=1"
+      },
+      {
+        "id": "NCA-005",
+        "want": "complete=false,missing=0,unexpected=0,conflicting=0",
+        "got": "complete=false,missing=0,unexpected=0,conflicting=0"
+      },
+      {
+        "id": "NCA-006",
+        "want": "complete=true,missing=0,unexpected=0,conflicting=0",
+        "got": "complete=true,missing=0,unexpected=0,conflicting=0"
+      },
+      {
+        "id": "NCA-007",
+        "want": "complete=true,missing=0,unexpected=0,conflicting=0",
+        "got": "complete=true,missing=0,unexpected=0,conflicting=0"
+      },
+      {
+        "id": "NCA-008",
+        "want": "complete=true,missing=0,unexpected=0,conflicting=0",
+        "got": "complete=true,missing=0,unexpected=0,conflicting=0"
+      },
+      {
+        "id": "NCA-009",
+        "want": "complete=false,missing=1,unexpected=1,conflicting=0",
+        "got": "complete=false,missing=1,unexpected=1,conflicting=0"
+      }
     ]
   }
 }

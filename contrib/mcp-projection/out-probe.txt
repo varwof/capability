@@ -1,0 +1,18 @@
+MCP tools/call → CLC authorization projection
+Carrier: MCP 2026-07-28 tools/call; CLC scheme: std/mcp-v1 (checked 2026-12-23)
+
+1. Mapping
+   grant std/mcp-v1:tools:call params=map[max_requests_per_minute:10 tools:[read_file]]
+   residual: tool_args.path_prefixes boundary semantics are carrier-enforced
+   residual: max_requests_per_minute is a static bound in CLC; the time window is carrier-enforced
+   residual: MCP method dispatch (initialize/ping/tools/list) is carrier routing
+
+PASS MCP-001 read_file allowlisted              want=allow got=allow
+   residual: arguments: per-tool argument constraints (e.g. path_prefixes) are carrier-enforced; CLC sees only the declared params
+PASS MCP-002 bash not allowlisted               want=deny/not_in_enum got=deny/not_in_enum
+   residual: arguments: per-tool argument constraints (e.g. path_prefixes) are carrier-enforced; CLC sees only the declared params
+PASS MCP-003 read_file with rate above bound    want=deny/params_exceed_grant got=deny/params_exceed_grant
+PASS MCP-004 missing tool name                  want=deny/not_in_enum got=deny/not_in_enum
+
+Reading: tools is an enum allowlist; max_requests_per_minute is a static bound;
+path-prefix and time-window semantics stay with the MCP carrier/gateway.

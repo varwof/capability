@@ -1,4 +1,4 @@
-# Projection probes: five carriers, both sides of CLC
+# Projection probes: six carriers, both sides of CLC
 
 A **projection probe** maps one carrier's native structure into CLC, runs the
 CLC decision, and lists what the mapping could not carry.  It is not a
@@ -30,12 +30,13 @@ Evidence-side pattern: the projection target is
 |---|---|---|---|---|
 | [`asor-authorization-projection`](asor-authorization-projection/) | `draft-asor-wimse-agent-delegation-chain-04` §3, §4.1, §4.2 | each `scope` → one Grant; `constraints[{key,max}]` → params; chain → `AuthorizeWithChain` | 7/7 PASS | `par_hash`, `del_depth`/`del_max_depth`, `delegation_mode`, principal standing, status/revocation; one token maps to **several** grants |
 | [`rar-authorization-projection`](rar-authorization-projection/) | RFC 9396 §2/§3 (`authorization_details`) | `type`+`actions` → Grants; type-specific fields → params | 4/4 PASS | `locations` (no slot), `datatypes`; actions multiply into grants |
+| [`mcp-projection`](mcp-projection/) | MCP 2026-07-28 `tools/call`; `std/mcp-v1` | `params.name` → `tools` enum; rate → static bound | 4/4 PASS | `tool_args.path_prefixes` boundary, rate window, method dispatch |
 
 Authorization-side pattern: the target is **Grant + Operation**, and the
 residuals are mostly **identity dimensions and carrier metadata**, not
 relations.
 
-## What the five probes pin together
+## What the six probes pin together
 
 1. **Both sides project.** The evidence side has four target objects; the
    authorization side has two.  Neither needs carriage, trust or lifecycle to
@@ -66,11 +67,11 @@ python3 tools/check_projection_cases.py --register-dir ../register \
   --demo-dir ../aic-capability-demo
 ```
 
-The current set contains 116 probe cases: 46 EMILIA requirement/evidence/
+The current set contains 120 probe cases: 46 EMILIA requirement/evidence/
 binding/schema/completeness cases (matching
 `draft-wei-schrock-clc-evidence-projection-00`), 6 Gilda cases, 13 OASNT
-cases, 7 ASOR cases, 4 RAR cases and 40 Izmaylov cases; a separate
-native-check assessment pins 9 cases.  CI runs both the checked-in check and
+cases, 7 ASOR cases, 4 RAR cases, 4 MCP cases and 40 Izmaylov cases; a
+separate native-check assessment pins 9 cases.  CI runs both the checked-in check and
 the fresh-source check.  The EMILIA cases also run in Python and TypeScript
 against the same register fixture and must produce the same case IDs, `want`
 and `got` values.  The Python/TypeScript implementation files used for that
