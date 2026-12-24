@@ -3,7 +3,8 @@ name: clc-vectors
 # 向量仓自身的最小校验：JSON 可解析、schema 校验通过、条数与附录声明一致。
 on:
   push:
-    branches: [main]
+    branches: [main, 'clc-*']
+    tags: ['clc-v*', 'v*']
   pull_request:
 
 jobs:
@@ -252,7 +253,7 @@ jobs:
         with:
           repository: varwof/register
           path: register
-          ref: 4d17624450d8aa2830b8a7dba7cd3622fe4014ce
+          ref: 3c14e0442f7265f903802317bedf48bc80aa1ffc
 
       - uses: actions/checkout@v4
         with:
