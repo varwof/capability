@@ -1,0 +1,23 @@
+{
+  "id": "eva-002",
+  "kind": "action_id",
+  "spec_clause": "§4.2 undeclared fields carry no action identity",
+  "action_type": {
+    "type": "payment.release.1",
+    "material_fields": [
+      "amount",
+      "currency"
+    ]
+  },
+  "suite": "jcs-sha256",
+  "action": {
+    "amount": "100.00",
+    "currency": "USD",
+    "memo": "lunch",
+    "trace_id": "abc-1"
+  },
+  "expect": {
+    "action_id": "clc-action:1:payment.release.1:jcs-sha256:Z3l3B4SmuQqrLFCtLEj1jrTR3IAX5lxYUM2whptwYM4"
+  },
+  "derivation": "memo/trace_id are not declared material, so they are excluded from the digest and MUST NOT affect Match (same id as eva-001)"
+}

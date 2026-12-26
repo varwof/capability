@@ -1,0 +1,21 @@
+{
+  "id": "eva-001",
+  "kind": "action_id",
+  "spec_clause": "§4.2 material projection / §4.3 ActionId",
+  "action_type": {
+    "type": "payment.release.1",
+    "material_fields": [
+      "amount",
+      "currency"
+    ]
+  },
+  "suite": "jcs-sha256",
+  "action": {
+    "amount": "100.00",
+    "currency": "USD"
+  },
+  "expect": {
+    "action_id": "clc-action:1:payment.release.1:jcs-sha256:Z3l3B4SmuQqrLFCtLEj1jrTR3IAX5lxYUM2whptwYM4"
+  },
+  "derivation": "ActionId = clc-action:1:<type>:<suite>:<b64url(sha256(JCS(material projection)))> over the declared material set only"
+}

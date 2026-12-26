@@ -1,0 +1,20 @@
+{
+  "id": "eva-003",
+  "kind": "action_id",
+  "spec_clause": "§4.2 missing material field",
+  "action_type": {
+    "type": "payment.release.1",
+    "material_fields": [
+      "amount",
+      "currency"
+    ]
+  },
+  "suite": "jcs-sha256",
+  "action": {
+    "amount": "100.00"
+  },
+  "expect": {
+    "error": "action_not_matchable"
+  },
+  "derivation": "a declared material field that is absent makes the action non-matchable; coverage is never inferred or defaulted"
+}

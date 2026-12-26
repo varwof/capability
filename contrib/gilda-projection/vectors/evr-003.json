@@ -1,0 +1,38 @@
+{
+  "id": "evr-003",
+  "kind": "requirement",
+  "spec_clause": "AEC §4 role_constraints",
+  "requirement": {
+    "expression": "human-authorization AND policy-permit",
+    "constraints": [
+      {
+        "role": "human-authorization",
+        "constraint": "varwof/evidence-v1:quorum:distinct:2"
+      }
+    ],
+    "@version": "CLC-REQUIREMENT-v1",
+    "requirement_id": "wire@7"
+  },
+  "context": {
+    "now": "2026-09-13T12:00:00Z"
+  },
+  "facts": [
+    {
+      "type": "human-authorization",
+      "subject": "alice",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:30Z"
+    },
+    {
+      "type": "policy-permit",
+      "subject": "policy-1",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:00Z"
+    }
+  ],
+  "expect": {
+    "verdict": "violated",
+    "expression": true
+  },
+  "derivation": "the expression holds but the quorum constraint does not"
+}

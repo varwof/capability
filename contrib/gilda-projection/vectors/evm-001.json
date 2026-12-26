@@ -1,0 +1,11 @@
+{
+  "id": "evm-001",
+  "kind": "match",
+  "spec_clause": "§6.4 step 2",
+  "observed": "clc-action:1:payment.release.1:jcs-sha256:Z3l3B4SmuQqrLFCtLEj1jrTR3IAX5lxYUM2whptwYM4",
+  "evidence": "clc-action:1:payment.release.1:jcs-sha256:Z3l3B4SmuQqrLFCtLEj1jrTR3IAX5lxYUM2whptwYM4",
+  "expect": {
+    "verdict": "MATCH"
+  },
+  "derivation": "same type, same suite, same digest -> exact content match"
+}

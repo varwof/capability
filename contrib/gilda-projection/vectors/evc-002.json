@@ -1,0 +1,22 @@
+{
+  "id": "evc-002",
+  "kind": "constraint",
+  "spec_clause": "§10 step 4 / AEC §9.4.d",
+  "constraint": "varwof/evidence-v1:freshness:sec:60",
+  "context": {
+    "now": "2026-09-13T12:00:00Z"
+  },
+  "facts": [
+    {
+      "type": "human-authorization",
+      "subject": "alice",
+      "verified": true,
+      "issued_at": "2026-09-13T11:58:00Z"
+    }
+  ],
+  "expect": {
+    "verdict": "violated",
+    "reason": "freshness:stale"
+  },
+  "derivation": "age 120s exceeds the 60s bound"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "evc-001",
+  "kind": "constraint",
+  "spec_clause": "§10 step 4 / AEC §9.4.d",
+  "constraint": "varwof/evidence-v1:freshness:sec:60",
+  "context": {
+    "now": "2026-09-13T12:00:00Z"
+  },
+  "facts": [
+    {
+      "type": "human-authorization",
+      "subject": "alice",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:30Z"
+    }
+  ],
+  "expect": {
+    "verdict": "satisfied"
+  },
+  "derivation": "issued 30s before appraisal, bound is 60s"
+}

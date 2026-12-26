@@ -1,0 +1,34 @@
+{
+  "id": "evr-007",
+  "kind": "requirement",
+  "spec_clause": "§10 tri-state evaluation, binary report",
+  "requirement": {
+    "@version": "CLC-REQUIREMENT-v1",
+    "requirement_id": "single-report@1",
+    "expression": "human-authorization",
+    "constraints": [
+      {
+        "role": "human-authorization",
+        "constraint": "varwof/evidence-v1:consumption:once"
+      }
+    ]
+  },
+  "context": {
+    "now": "2026-09-13T12:00:00Z"
+  },
+  "facts": [
+    {
+      "type": "human-authorization",
+      "subject": "alice",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:30Z"
+    }
+  ],
+  "expect": {
+    "satisfaction": {
+      "verdict": "UNSATISFIED",
+      "reason": "evidence_not_core_evaluated"
+    }
+  },
+  "derivation": "the consumption constraint is recognized but owned by the enforcement point, so the internal evaluation is `unknown`; §10's exported report is binary and MUST be UNSATISFIED with a stable reason, never SATISFIED."
+}

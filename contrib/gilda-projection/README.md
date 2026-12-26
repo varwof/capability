@@ -50,3 +50,22 @@ spec 的 `[GILDA]` 引用用新名 `-00`，本探针的核对对象是改名前�
 ```sh
 (cd ../register && go run ./cmd/gilda-projection-probe)
 ```
+
+## Replayable package (draft)
+
+`MANIFEST.json`, `PROFILE.md`, `vectors/` and `run.sh` form a replayable
+package for the 32 CLC-E evidence-side vectors (`evidence-vectors.json` from
+`capability@clc-v1.20`). The manifest pins the profile, every vector file
+(individually and as the aggregate corpus), the runner, and expected verdicts
+and reason codes.
+
+```sh
+./run.sh
+./run.sh --verifier "<cmd>"
+```
+
+With no arguments, `run.sh` verifies the manifest pins and runs the reference
+`register/cmd/evidence-vectors-run` against the packaged corpus. With
+`--verifier`, it invokes `<cmd> <vector-file>` per vector and compares the last
+one-line JSON object on stdout with the manifest expectation. The runner
+contract is a draft for discussion, not a conformance claim.

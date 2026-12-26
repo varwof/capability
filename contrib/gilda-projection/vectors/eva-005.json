@@ -1,0 +1,21 @@
+{
+  "id": "eva-005",
+  "kind": "action_id",
+  "spec_clause": "§4.3 suite identifies the algorithm",
+  "action_type": {
+    "type": "payment.release.1",
+    "material_fields": [
+      "amount",
+      "currency"
+    ]
+  },
+  "suite": "cbor-sha256",
+  "action": {
+    "amount": "100.00",
+    "currency": "USD"
+  },
+  "expect": {
+    "error": "action_suite"
+  },
+  "derivation": "v1 defines one suite (jcs-sha256).  A name outside the closed set is refused fail-closed, never computed under an assumed algorithm."
+}

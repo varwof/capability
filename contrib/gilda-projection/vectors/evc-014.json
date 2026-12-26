@@ -1,0 +1,22 @@
+{
+  "id": "evc-014",
+  "kind": "constraint",
+  "spec_clause": "§10 step 4 / AEB §5.8",
+  "constraint": "varwof/evidence-v1:consumption:once",
+  "context": {
+    "now": "2026-09-13T12:00:00Z"
+  },
+  "facts": [
+    {
+      "type": "human-authorization",
+      "subject": "alice",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:30Z"
+    }
+  ],
+  "expect": {
+    "verdict": "unknown",
+    "reason": "evidence_not_core_evaluated"
+  },
+  "derivation": "durable consumption state belongs to the enforcement point, so the core reports a residual obligation"
+}

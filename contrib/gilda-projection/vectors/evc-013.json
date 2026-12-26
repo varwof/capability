@@ -1,0 +1,22 @@
+{
+  "id": "evc-013",
+  "kind": "constraint",
+  "spec_clause": "AEB §5.6 'a cached status does not authorize'",
+  "constraint": "varwof/evidence-v1:exclusion:initiator",
+  "context": {
+    "now": "2026-09-13T12:00:00Z"
+  },
+  "facts": [
+    {
+      "type": "human-authorization",
+      "subject": "alice",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:30Z"
+    }
+  ],
+  "expect": {
+    "verdict": "unknown",
+    "reason": "exclusion:identity_not_supplied"
+  },
+  "derivation": "without the boundary-owned identity, exclusion is established by nobody"
+}

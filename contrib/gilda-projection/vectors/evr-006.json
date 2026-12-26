@@ -1,0 +1,10 @@
+{
+  "id": "evr-006",
+  "kind": "requirement_raw",
+  "spec_clause": "AEB §5.6 closed object",
+  "raw": "{\"@version\":\"CLC-REQUIREMENT-v1\",\"requirement_id\":\"r@1\",\"expression\":\"a\",\"advice\":\"please\"}",
+  "expect": {
+    "error": "requirement_shape"
+  },
+  "derivation": "an undefined member is rejected, not ignored"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "evc-009",
+  "kind": "constraint",
+  "spec_clause": "AEC §4 role_constraints",
+  "constraint": "varwof/evidence-v1:quorum:distinct:2",
+  "context": {
+    "now": "2026-09-13T12:00:00Z"
+  },
+  "facts": [
+    {
+      "type": "human-authorization",
+      "subject": "alice",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:30Z"
+    },
+    {
+      "type": "human-authorization",
+      "subject": "",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:30Z"
+    }
+  ],
+  "expect": {
+    "verdict": "violated"
+  },
+  "derivation": "an empty protected subject identifier cannot be counted"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "evm-003",
+  "kind": "match",
+  "spec_clause": "§6.4 step 1-3 (cross-type comparison)",
+  "observed": "clc-action:1:payment.release.1:jcs-sha256:Z3l3B4SmuQqrLFCtLEj1jrTR3IAX5lxYUM2whptwYM4",
+  "evidence": "clc-action:1:payment.refund.1:jcs-sha256:Z3l3B4SmuQqrLFCtLEj1jrTR3IAX5lxYUM2whptwYM4",
+  "expect": {
+    "verdict": "INDETERMINATE"
+  },
+  "derivation": "different action types are not comparable without a relying-party-pinned Action-Mapping Profile; indeterminate is never a match"
+}

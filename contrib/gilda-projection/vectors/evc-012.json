@@ -1,0 +1,29 @@
+{
+  "id": "evc-012",
+  "kind": "constraint",
+  "spec_clause": "AEB §5.6 terms",
+  "constraint": "varwof/evidence-v1:exclusion:executor",
+  "context": {
+    "now": "2026-09-13T12:00:00Z",
+    "executor": "bob"
+  },
+  "facts": [
+    {
+      "type": "human-authorization",
+      "subject": "alice",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:30Z"
+    },
+    {
+      "type": "human-authorization",
+      "subject": "bob",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:30Z"
+    }
+  ],
+  "expect": {
+    "verdict": "violated",
+    "reason": "exclusion:executor_is_approver"
+  },
+  "derivation": "executor-exclusion: the executor may not be an approver"
+}

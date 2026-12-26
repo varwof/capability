@@ -1,0 +1,21 @@
+{
+  "id": "evc-004",
+  "kind": "constraint",
+  "spec_clause": "AEC §9.4.d",
+  "constraint": "varwof/evidence-v1:freshness:sec:60",
+  "context": {
+    "now": "2026-09-13T12:00:00Z"
+  },
+  "facts": [
+    {
+      "type": "human-authorization",
+      "subject": "alice",
+      "verified": true
+    }
+  ],
+  "expect": {
+    "verdict": "violated",
+    "reason": "freshness:no_issuance_time"
+  },
+  "derivation": "a missing protected issuance time fails the bound instead of passing it"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "eva-004",
+  "kind": "action_id",
+  "spec_clause": "§4.2 material content",
+  "action_type": {
+    "type": "payment.release.1",
+    "material_fields": [
+      "amount",
+      "currency"
+    ]
+  },
+  "suite": "jcs-sha256",
+  "action": {
+    "amount": "100.01",
+    "currency": "USD"
+  },
+  "expect": {
+    "action_id": "clc-action:1:payment.release.1:jcs-sha256:rPvYxWxXFED5-oGMGNDzhrG_7y8AFU0w5ZGwP8mIc84"
+  },
+  "derivation": "a different material value is a different action identity"
+}

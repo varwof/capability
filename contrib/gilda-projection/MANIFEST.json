@@ -1,0 +1,373 @@
+{
+  "@version": "clc-e-evidence-vectors-v1",
+  "generated": "2026-12-26",
+  "status": "draft package for review; not a conformance claim, not adopted",
+  "description": "32 CLC-E evidence-side vectors with expected verdicts/reason codes, byte-pinned, and a one-command runner accepting a verifier command.",
+  "profile": {
+    "file": "PROFILE.md",
+    "sha256": "dff0f06e86080416f63eaca219daf390792f0da909a9c16f08cd111ebdd2c066"
+  },
+  "source": {
+    "repository": "https://github.com/varwof/capability",
+    "revision": "clc-v1.20",
+    "commit": "36a45d7a2c7550e6c8e166e97dff5ab9f1b3168b",
+    "path": "data/_vectors/clc-v1/evidence-vectors.json",
+    "sha256": "a3dd36e334e0b8bb1a27f86c37ae3a8ee0f2dcd827c127350144857c14eed5b0"
+  },
+  "aggregate": {
+    "file": "vectors/evidence-vectors.json",
+    "sha256": "a3dd36e334e0b8bb1a27f86c37ae3a8ee0f2dcd827c127350144857c14eed5b0",
+    "count": 32
+  },
+  "runner": {
+    "file": "run.sh",
+    "sha256": "76539843b9d8d03413fd7c5e336cf411022feab40a4bbbc6c1160463e66f90f3",
+    "usage": "./run.sh [--verifier \"<cmd>\"]",
+    "verifier_contract": "DRAFT: invoked as <cmd> <vector-file>; exit 0 and print one JSON object on the last nonempty stdout line using the same field names as expect (verdict, reason, error, action_id, expression, missing_roles, satisfaction)."
+  },
+  "vectors": [
+    {
+      "id": "evc-001",
+      "kind": "constraint",
+      "file": "vectors/evc-001.json",
+      "sha256": "791d0d0fc5ec437e43495b7a302be79a71799ada1b4a3c41174575bc43d27889",
+      "expect": {
+        "verdict": "satisfied"
+      },
+      "expect_label": "satisfied"
+    },
+    {
+      "id": "evc-002",
+      "kind": "constraint",
+      "file": "vectors/evc-002.json",
+      "sha256": "8e5cb791714b8ca2c9216c13dccc276296d823a3e5e819949e8feadc5ff83940",
+      "expect": {
+        "verdict": "violated",
+        "reason": "freshness:stale"
+      },
+      "expect_label": "violated/freshness:stale"
+    },
+    {
+      "id": "evc-003",
+      "kind": "constraint",
+      "file": "vectors/evc-003.json",
+      "sha256": "00f21221b4b8e25218d5aca28a42bb11c6013d560f465983b876e7a21103ac2a",
+      "expect": {
+        "verdict": "violated",
+        "reason": "freshness:future_issued"
+      },
+      "expect_label": "violated/freshness:future_issued"
+    },
+    {
+      "id": "evc-004",
+      "kind": "constraint",
+      "file": "vectors/evc-004.json",
+      "sha256": "f1f04cf7681e937c500eb26d5bf1a6100b3f1cb4e8e85a337dacdf3f1583e0d6",
+      "expect": {
+        "verdict": "violated",
+        "reason": "freshness:no_issuance_time"
+      },
+      "expect_label": "violated/freshness:no_issuance_time"
+    },
+    {
+      "id": "evc-005",
+      "kind": "constraint",
+      "file": "vectors/evc-005.json",
+      "sha256": "a7dfc23e417637aac5176dcd790814f8b2e51800840fbd190197aecb7727c45d",
+      "expect": {
+        "verdict": "violated",
+        "reason": "freshness:no_eligible_fact"
+      },
+      "expect_label": "violated/freshness:no_eligible_fact"
+    },
+    {
+      "id": "evc-006",
+      "kind": "constraint",
+      "file": "vectors/evc-006.json",
+      "sha256": "6d1d309290ee7418e5a317161f7b209e027731bc62b0e0a0261b6cc1a13c6a91",
+      "expect": {
+        "verdict": "satisfied"
+      },
+      "expect_label": "satisfied"
+    },
+    {
+      "id": "evc-007",
+      "kind": "constraint",
+      "file": "vectors/evc-007.json",
+      "sha256": "441dd0a1389eeaa53ff2f0d93671145f7d35202abd4106521b3e495889199c5f",
+      "expect": {
+        "verdict": "violated"
+      },
+      "expect_label": "violated"
+    },
+    {
+      "id": "evc-008",
+      "kind": "constraint",
+      "file": "vectors/evc-008.json",
+      "sha256": "7ff2d2e6f9b8a614d8fdff5cff0946c7a546d339e8edc43c11dadb316f109103",
+      "expect": {
+        "verdict": "violated"
+      },
+      "expect_label": "violated"
+    },
+    {
+      "id": "evc-009",
+      "kind": "constraint",
+      "file": "vectors/evc-009.json",
+      "sha256": "bce0ddad7c0784ff311951b2cabaf42ccb80e9fdbcaf942a7328a82765ba7020",
+      "expect": {
+        "verdict": "violated"
+      },
+      "expect_label": "violated"
+    },
+    {
+      "id": "evc-010",
+      "kind": "constraint",
+      "file": "vectors/evc-010.json",
+      "sha256": "026aa3dbc5f040188ed11aa3aef2478427ab8a6969c6fa1fccebc426f7e660ca",
+      "expect": {
+        "verdict": "satisfied"
+      },
+      "expect_label": "satisfied"
+    },
+    {
+      "id": "evc-011",
+      "kind": "constraint",
+      "file": "vectors/evc-011.json",
+      "sha256": "c38e342eff7b4c2f3543924b0a0c3ae17acd23bee06c2a1c3de21af9c5e2c993",
+      "expect": {
+        "verdict": "violated",
+        "reason": "exclusion:initiator_is_approver"
+      },
+      "expect_label": "violated/exclusion:initiator_is_approver"
+    },
+    {
+      "id": "evc-012",
+      "kind": "constraint",
+      "file": "vectors/evc-012.json",
+      "sha256": "5730d3afca78d31d5a3fa124ed5b79a626975cac1e12ac453c8d1d3283ff4185",
+      "expect": {
+        "verdict": "violated",
+        "reason": "exclusion:executor_is_approver"
+      },
+      "expect_label": "violated/exclusion:executor_is_approver"
+    },
+    {
+      "id": "evc-013",
+      "kind": "constraint",
+      "file": "vectors/evc-013.json",
+      "sha256": "2b7964e8d351f8ccc65d36368cb5476d73142954aa79d2b493f102c9556176f5",
+      "expect": {
+        "verdict": "unknown",
+        "reason": "exclusion:identity_not_supplied"
+      },
+      "expect_label": "unknown/exclusion:identity_not_supplied"
+    },
+    {
+      "id": "evc-014",
+      "kind": "constraint",
+      "file": "vectors/evc-014.json",
+      "sha256": "c0541f3815ff100f96c202129e550ecf96abdb53045ec5622b65ccb99835b4c3",
+      "expect": {
+        "verdict": "unknown",
+        "reason": "evidence_not_core_evaluated"
+      },
+      "expect_label": "unknown/evidence_not_core_evaluated"
+    },
+    {
+      "id": "evc-015",
+      "kind": "constraint",
+      "file": "vectors/evc-015.json",
+      "sha256": "a9f78d8842f3857dfd9e3da56e587f23636940d3687e33840a57010aa33faa1b",
+      "expect": {
+        "error": "invalid_evidence_constraint"
+      },
+      "expect_label": "error:invalid_evidence_constraint"
+    },
+    {
+      "id": "evc-016",
+      "kind": "constraint",
+      "file": "vectors/evc-016.json",
+      "sha256": "033c821a4d2dba6d6bc9ee5423f9010b4a10b813706a4c7d1fbf8a4c01bfaa03",
+      "expect": {
+        "error": "invalid_evidence_constraint"
+      },
+      "expect_label": "error:invalid_evidence_constraint"
+    },
+    {
+      "id": "evr-001",
+      "kind": "requirement",
+      "file": "vectors/evr-001.json",
+      "sha256": "f78ff146160bd7934f022e57e701a862eacb29ab532906b550d1ba8324bdc7df",
+      "expect": {
+        "verdict": "satisfied",
+        "expression": true
+      },
+      "expect_label": "satisfied"
+    },
+    {
+      "id": "evr-002",
+      "kind": "requirement",
+      "file": "vectors/evr-002.json",
+      "sha256": "dcd9e8bfffe62a9310bfa2ce0a934f224db887c9a390ae051d756361632c5c5d",
+      "expect": {
+        "verdict": "violated",
+        "expression": false,
+        "missing_roles": [
+          "policy-permit"
+        ]
+      },
+      "expect_label": "violated"
+    },
+    {
+      "id": "evr-003",
+      "kind": "requirement",
+      "file": "vectors/evr-003.json",
+      "sha256": "9ac6f6095f0ca567c7f2473ff59c6319006f9b03384afe777813be2429545531",
+      "expect": {
+        "verdict": "violated",
+        "expression": true
+      },
+      "expect_label": "violated"
+    },
+    {
+      "id": "evr-004",
+      "kind": "requirement",
+      "file": "vectors/evr-004.json",
+      "sha256": "1a13b2132dde47668e2cbbe8bc92d5bcb1934eaa88a0c5289e137b3047022080",
+      "expect": {
+        "verdict": "unknown",
+        "expression": true
+      },
+      "expect_label": "unknown"
+    },
+    {
+      "id": "evr-005",
+      "kind": "requirement",
+      "file": "vectors/evr-005.json",
+      "sha256": "534ed5ec8fe131886e5af43168662d4b1d5a346eb339f668fe275a732f31e8de",
+      "expect": {
+        "verdict": "violated",
+        "expression": false,
+        "missing_roles": [
+          "policy-permit",
+          "quorum-role"
+        ]
+      },
+      "expect_label": "violated"
+    },
+    {
+      "id": "evr-006",
+      "kind": "requirement_raw",
+      "file": "vectors/evr-006.json",
+      "sha256": "595613c3016b3d70c6f7ddf5acfa6ef6273dd2abbba06ca8c0125b545368e2a0",
+      "expect": {
+        "error": "requirement_shape"
+      },
+      "expect_label": "error:requirement_shape"
+    },
+    {
+      "id": "eva-001",
+      "kind": "action_id",
+      "file": "vectors/eva-001.json",
+      "sha256": "7cf52965cd10650fb349a7b2c2db17c4d21a6d60a6c9c9161beaf8179a7abb70",
+      "expect": {
+        "action_id": "clc-action:1:payment.release.1:jcs-sha256:Z3l3B4SmuQqrLFCtLEj1jrTR3IAX5lxYUM2whptwYM4"
+      },
+      "expect_label": "clc-action:1:payment.release.1:jcs-sha256:Z3l3B4SmuQqrLFCtLEj1jrTR3IAX5lxYUM2whptwYM4"
+    },
+    {
+      "id": "eva-002",
+      "kind": "action_id",
+      "file": "vectors/eva-002.json",
+      "sha256": "c88e605e299d9f39c45d39150ff24c84368d4a37de301844c90c670681e6347e",
+      "expect": {
+        "action_id": "clc-action:1:payment.release.1:jcs-sha256:Z3l3B4SmuQqrLFCtLEj1jrTR3IAX5lxYUM2whptwYM4"
+      },
+      "expect_label": "clc-action:1:payment.release.1:jcs-sha256:Z3l3B4SmuQqrLFCtLEj1jrTR3IAX5lxYUM2whptwYM4"
+    },
+    {
+      "id": "eva-003",
+      "kind": "action_id",
+      "file": "vectors/eva-003.json",
+      "sha256": "adfc45da197fa315fdc125eb721cf4290ee83a0bf65e72eb944e6171a242e46e",
+      "expect": {
+        "error": "action_not_matchable"
+      },
+      "expect_label": "error:action_not_matchable"
+    },
+    {
+      "id": "eva-004",
+      "kind": "action_id",
+      "file": "vectors/eva-004.json",
+      "sha256": "c0a183f3f73bcb45bf87b2dd787ca421bd7f9654bb144134e82574d964faa1bd",
+      "expect": {
+        "action_id": "clc-action:1:payment.release.1:jcs-sha256:rPvYxWxXFED5-oGMGNDzhrG_7y8AFU0w5ZGwP8mIc84"
+      },
+      "expect_label": "clc-action:1:payment.release.1:jcs-sha256:rPvYxWxXFED5-oGMGNDzhrG_7y8AFU0w5ZGwP8mIc84"
+    },
+    {
+      "id": "eva-005",
+      "kind": "action_id",
+      "file": "vectors/eva-005.json",
+      "sha256": "5f6ceaab4bde90510119b984232b463779ea6a09fb6d49f5d9f7799f151d6136",
+      "expect": {
+        "error": "action_suite"
+      },
+      "expect_label": "error:action_suite"
+    },
+    {
+      "id": "evm-001",
+      "kind": "match",
+      "file": "vectors/evm-001.json",
+      "sha256": "6ebd56d03f232ed4a26a11e8b30e87950748e4c82979cf123fef2cd4aeacfba2",
+      "expect": {
+        "verdict": "MATCH"
+      },
+      "expect_label": "MATCH"
+    },
+    {
+      "id": "evm-002",
+      "kind": "match",
+      "file": "vectors/evm-002.json",
+      "sha256": "a7858c292f94824acfe077fe36c716db70ce95bdb7fd3646133b6409da0d83d4",
+      "expect": {
+        "verdict": "NOT_EQUIVALENT"
+      },
+      "expect_label": "NOT_EQUIVALENT"
+    },
+    {
+      "id": "evm-003",
+      "kind": "match",
+      "file": "vectors/evm-003.json",
+      "sha256": "d01cc25b2021185f3309bfee564691172a58a6b7241865e6c0c8ff87c7dc410c",
+      "expect": {
+        "verdict": "INDETERMINATE"
+      },
+      "expect_label": "INDETERMINATE"
+    },
+    {
+      "id": "eva-006",
+      "kind": "action_id",
+      "file": "vectors/eva-006.json",
+      "sha256": "2d6ca638f814ef3de52cce2da46bfefb1154281ced3be5d684aef55d57d84d9b",
+      "expect": {
+        "action_id": "clc-action:1:probe.action.1:jcs-sha256:mi_igvJzMHC1qRoYLpfY799ulBNeR5CnOjgCVyAKKQM"
+      },
+      "expect_label": "clc-action:1:probe.action.1:jcs-sha256:mi_igvJzMHC1qRoYLpfY799ulBNeR5CnOjgCVyAKKQM"
+    },
+    {
+      "id": "evr-007",
+      "kind": "requirement",
+      "file": "vectors/evr-007.json",
+      "sha256": "5a4d9472ba5448997dd96f994485117a68d33b86eb550bf7bb9f70b9719a9cf8",
+      "expect": {
+        "satisfaction": {
+          "verdict": "UNSATISFIED",
+          "reason": "evidence_not_core_evaluated"
+        }
+      },
+      "expect_label": "UNSATISFIED/evidence_not_core_evaluated"
+    }
+  ]
+}

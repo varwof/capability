@@ -1,0 +1,14 @@
+{
+  "id": "evc-016",
+  "kind": "constraint",
+  "spec_clause": "§8.1 identity is (scheme,type)",
+  "constraint": "other/scheme-v1:freshness:sec:60",
+  "context": {
+    "now": "2026-09-13T12:00:00Z"
+  },
+  "facts": [],
+  "expect": {
+    "error": "invalid_evidence_constraint"
+  },
+  "derivation": "an unrecognized declaring scheme never selects this core's evaluator"
+}

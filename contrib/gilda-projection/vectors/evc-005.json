@@ -1,0 +1,22 @@
+{
+  "id": "evc-005",
+  "kind": "constraint",
+  "spec_clause": "AEC §9.4.a/f",
+  "constraint": "varwof/evidence-v1:freshness:sec:60",
+  "context": {
+    "now": "2026-09-13T12:00:00Z"
+  },
+  "facts": [
+    {
+      "type": "human-authorization",
+      "subject": "alice",
+      "verified": false,
+      "issued_at": "2026-09-13T11:59:30Z"
+    }
+  ],
+  "expect": {
+    "verdict": "violated",
+    "reason": "freshness:no_eligible_fact"
+  },
+  "derivation": "an unverified fact is ineligible and contributes nothing"
+}

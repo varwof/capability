@@ -1,0 +1,30 @@
+{
+  "id": "evc-011",
+  "kind": "constraint",
+  "spec_clause": "AEB §5.6 terms",
+  "constraint": "varwof/evidence-v1:exclusion:initiator",
+  "context": {
+    "now": "2026-09-13T12:00:00Z",
+    "initiator": "alice",
+    "executor": "dave"
+  },
+  "facts": [
+    {
+      "type": "human-authorization",
+      "subject": "alice",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:30Z"
+    },
+    {
+      "type": "human-authorization",
+      "subject": "bob",
+      "verified": true,
+      "issued_at": "2026-09-13T11:59:30Z"
+    }
+  ],
+  "expect": {
+    "verdict": "violated",
+    "reason": "exclusion:initiator_is_approver"
+  },
+  "derivation": "initiator-exclusion: the initiator may not be an approver"
+}

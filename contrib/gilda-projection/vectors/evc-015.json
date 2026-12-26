@@ -1,0 +1,14 @@
+{
+  "id": "evc-015",
+  "kind": "constraint",
+  "spec_clause": "§8.1 value grammar (evidence side)",
+  "constraint": "varwof/evidence-v1:quorum:distinct:1",
+  "context": {
+    "now": "2026-09-13T12:00:00Z"
+  },
+  "facts": [],
+  "expect": {
+    "error": "invalid_evidence_constraint"
+  },
+  "derivation": "a quorum greater than one; distinct:1 is a grammar violation, not a weak quorum"
+}
